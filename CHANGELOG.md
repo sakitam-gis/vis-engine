@@ -1,3 +1,35 @@
+# [1.6.0](https://github.com/sakitam-gis/vis-engine/compare/v1.5.3...v1.6.0) (2026-11-30)
+
+
+### Features
+
+* **GLStateScope:** add host WebGL state isolation scope with lazy texture binding capture (2D/3D/CubeMap/2DArray), separate WebGL2 `DRAW_FRAMEBUFFER`/`READ_FRAMEBUFFER`, `RENDERBUFFER_BINDING`, clear value capture, nested shadow-state restore with VAO unbinding, and segmented error aggregation; add `hasActiveGLStateScope` and `invalidateRendererState` / `Renderer.invalidateState()`
+* **ProgramCache:** add shader program cache with hit/miss `stats`, ref-counted `acquire`/`release`, content-identity `getOrCreateBySpec`, and lazy `Renderer.programCache`
+* **Shader:** add comment-aware GLSL ES 1.00 to 300 es upgraders (`upgradeVertexShaderTo300`, `upgradeFragmentShaderTo300`) supporting precision ranking, `#extension` hoisting, custom `out` declarations, `gl_FragData[n]`, and cycle-safe `expandShaderIncludes`
+* **ExternalTexture:** add zero-copy wrapper for host-owned `WebGLTexture` handles with no-op upload guards on `setData`/`setOptions`/`update`
+* **Texture:** compute GPU `byteLength` on upload for `Texture` and `Texture3D` (`computeTextureByteLength`)
+* **State:** add `setColorMask`, `setClearDepth`, `setClearStencil`, `setDepthRange`, and WebGL2 `DRAW_FRAMEBUFFER`/`READ_FRAMEBUFFER` tracking
+* **Renderer:** add dynamic `dpr` / `setDpr` / `updateDpr` and hidden-canvas `size` fallback (`canvas.width / dpr`)
+
+
+### Bug Fixes
+
+* **Texture:** route `unbind()` and `bind(unit)` through `State.setActiveTexture` to prevent active texture unit desync; make `destroy()` clear cached unit slots without unbinding other/host textures; default `generateMipmaps` to `false` (aligning default `minFilter` to `LINEAR_MIPMAP_LINEAR` when enabled) and apply WebGL1 NPOT fallback parameters immediately
+* **Program:** detach and destroy owned `Shader` objects after link and on link failure; remove redundant `validateProgram`; use deferred shader validation; add per-program uniform value caching and `Float64Array` to `Float32Array` conversion; update `currentProgramId` on `bind`/`unbind`
+* **RenderTarget:** clean up owned attachments on failed construction; preserve caller-borrowed attachments on `destroy()` and clear matching FBO shadow refs; bind FBO before slot-indexed `drawBuffers` (supporting sparse/out-of-order color textures & renderbuffers while excluding non-color attachments); preserve host FBO and write masks in `clear()` while skipping unused depth/stencil clears and reusing trusted scope shadow state; use `DEPTH24_STENCIL8` on WebGL2
+* **Geometry:** compute index byte offset using `BYTES_PER_ELEMENT` instead of hardcoded `2`; add `BufferAttribute.refCount` and optional `copy(source, shareBuffers)`/`clone(shareBuffers)` sharing without losing pending `needsUpdate` on `addAttribute()` or `index`; fix matrix attribute (`mat2`/`mat3`/`mat4`) column stride/offset; invalidate VAOs on attribute change and fall back cleanly without VAO support
+* **State:** preserve setter-managed shadow keys in `apply()` (fixing nested scope blend state restore); fix `setViewport` x/y comparison, `setCullFace(0)` cache/disable, `setDepthMask`/`depthWrite` sync, and `setStencilOp` early return; track front/back stencil func & mask separately
+* **Renderer:** guard missing extension fallback method in `getExtension` and nullable `bindVertexArray` in `resetState`
+* **Mesh:** skip redundant wireframe geometry allocation when `wireframe` is false and reuse scratch `resolution` vector
+
+
+### Behavioral Changes
+
+* **Mesh:** `Mesh.updateGeometry(geometry, destroy = false)` and `Mesh.updateProgram(program, destroy = false)` now default `destroy` to `false` so shared geometries and cached programs are not accidentally destroyed on swap.
+* **Texture:** `generateMipmaps` now defaults to `false` (previously `true` with `minFilter: gl.LINEAR`). Callers that previously specified a mipmap `minFilter` while omitting `generateMipmaps` must now explicitly set `generateMipmaps: true` to avoid incomplete textures; callers passing `generateMipmaps: true` without `minFilter` now default to `LINEAR_MIPMAP_LINEAR` instead of `LINEAR`.
+* **Geometry:** `copy(source, shareBuffers = false)` and `clone(shareBuffers = false)` continue creating independent `BufferAttribute` instances by default; pass `shareBuffers = true` (or share a `BufferAttribute` via constructor/`addAttribute`) to opt into ref-counted buffer sharing.
+
+
 ## [1.5.3](https://github.com/sakitam-gis/vis-engine/compare/v1.5.2...v1.5.3) (2024-03-23)
 
 

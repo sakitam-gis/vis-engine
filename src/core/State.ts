@@ -28,7 +28,7 @@ interface StateOptions {
 
   boundBuffer: WebGLBuffer | null;
 
-  colorMask: boolean;
+  colorMask: boolean | [boolean, boolean, boolean, boolean];
 
   blending: IBlendType;
 
@@ -47,27 +47,43 @@ interface StateOptions {
   };
 
   stencil: {
-    mask: GLenum;
+    mask?: GLenum;
+    maskFront?: GLenum;
+    maskBack?: GLenum;
     func: {
-      cmp: GLenum;
-      ref: GLenum;
-      mask: GLenum;
+      cmp?: GLenum;
+      ref?: GLenum;
+      mask?: GLenum;
+    };
+    funcFront?: {
+      cmp?: GLenum;
+      ref?: GLenum;
+      mask?: GLenum;
+    };
+    funcBack?: {
+      cmp?: GLenum;
+      ref?: GLenum;
+      mask?: GLenum;
     };
     opFront: {
-      fail: GLenum;
-      zFail: GLenum;
-      zPass: GLenum;
+      fail?: GLenum;
+      zFail?: GLenum;
+      zPass?: GLenum;
     };
     opBack: {
-      fail: GLenum;
-      zFail: GLenum;
-      zPass: GLenum;
+      fail?: GLenum;
+      zFail?: GLenum;
+      zPass?: GLenum;
     };
   };
 
   clearAlpha: number;
 
   clearColor: ColorLike;
+
+  clearDepth?: number;
+
+  clearStencil?: number;
 
   cullFace: GLenum;
 
@@ -80,6 +96,8 @@ interface StateOptions {
   depthTest: boolean;
 
   depthWrite: boolean;
+
+  depthRange?: [number, number];
 
   unpackAlignment: number;
 
@@ -97,12 +115,29 @@ interface StateOptions {
 
   framebuffer: WithNull<WebGLFramebuffer>;
 
+  drawFramebuffer?: WithNull<WebGLFramebuffer>;
+
+  readFramebuffer?: WithNull<WebGLFramebuffer>;
+
   viewport: { x: number; y: number; width: number; height: number };
 }
 
 interface IState extends StateOptions {
   framebuffer: WithNull<WebGLFramebuffer>;
 }
+
+const APPLY_MANAGED_KEYS = new Set([
+  'blending',
+  'blendFunc',
+  'blendEquation',
+  'cullFace',
+  'frontFace',
+  'depthTest',
+  'depthMask',
+  'depthWrite',
+  'depthFunc',
+  'lineWidth',
+]);
 
 /**
  * 渲染状态管理，目的是减少CPU与GPU的交互，一般我们不需要主动创建，它默认包含在 `Renderer` 实例中。
@@ -141,6 +176,8 @@ export default class State extends Base {
           unpackAlignment: 4,
           flipY: false,
           framebuffer: null,
+          drawFramebuffer: null,
+          readFramebuffer: null,
           textureUnits: [],
           activeTextureUnit: -1,
           activeGeometryId: -1,
@@ -149,6 +186,8 @@ export default class State extends Base {
           clearColor: new Color(0),
           stencil: {
             func: {},
+            funcFront: {},
+            funcBack: {},
             opFront: {},
             opBack: {},
           },
@@ -302,6 +341,14 @@ export default class State extends Base {
    * @param options
    */
   apply(options: Partial<StateOptions>) {
+    const keys = Object.keys(options);
+    for (let i = 0; i < keys.length; i++) {
+      const key = keys[i];
+      if (!APPLY_MANAGED_KEYS.has(key) && options[key] !== undefined) {
+        this.#state[key] = options[key];
+      }
+    }
+
     if (options.blending !== undefined && options.blending !== null) {
       this.setBlending(options.blending, options);
     } else {
@@ -346,8 +393,6 @@ export default class State extends Base {
     if (!isUndef(options.lineWidth) && !isNull(options.lineWidth)) {
       this.setLineWidth(options.lineWidth);
     }
-
-    this.#state = Object.assign(this.#state, options);
   }
 
   /**
@@ -358,6 +403,11 @@ export default class State extends Base {
     if (this.#state[id] !== true) {
       this.gl.enable(id);
       this.#state[id] = true;
+    }
+    if (id === this.gl.DEPTH_TEST) {
+      this.#state.depthTest = true;
+    } else if (id === this.gl.POLYGON_OFFSET_FILL) {
+      this.#state.polygonOffset = true;
     }
   }
 
@@ -370,6 +420,13 @@ export default class State extends Base {
       this.gl.disable(id);
       this.#state[id] = false;
     }
+    if (id === this.gl.DEPTH_TEST) {
+      this.#state.depthTest = false;
+    } else if (id === this.gl.CULL_FACE) {
+      this.#state.cullFace = 0;
+    } else if (id === this.gl.POLYGON_OFFSET_FILL) {
+      this.#state.polygonOffset = false;
+    }
   }
 
   /**
@@ -380,7 +437,14 @@ export default class State extends Base {
    * @param y
    */
   setViewport(width, height, x = 0, y = 0) {
-    if (this.#state.viewport.width === width && this.#state.viewport.height === height) return;
+    if (
+      this.#state.viewport.width === width &&
+      this.#state.viewport.height === height &&
+      this.#state.viewport.x === x &&
+      this.#state.viewport.y === y
+    ) {
+      return;
+    }
     this.gl.viewport(x, y, width, height);
     this.#state.viewport = {
       width,
@@ -391,6 +455,18 @@ export default class State extends Base {
   }
 
   /**
+   * 按通道设置颜色缓冲区写入掩码
+   */
+  setColorMask(r: boolean, g: boolean, b: boolean, a: boolean) {
+    const m = this.#state.colorMask;
+    if (Array.isArray(m) && m[0] === r && m[1] === g && m[2] === b && m[3] === a) {
+      return;
+    }
+    this.#state.colorMask = [r, g, b, a];
+    this.gl.colorMask(r, g, b, a);
+  }
+
+  /**
    * 设置颜色缓冲的状态
    * 模板缓冲可以实现渲染剔除，需要遮罩的话，可能希望只绘制模板缓冲而不绘制颜色缓冲
    * gl.colorMask(false, false, false, false)：关闭颜色缓冲的所有通道
@@ -398,10 +474,7 @@ export default class State extends Base {
    * @param colorMask
    */
   setMask(colorMask: boolean) {
-    if (this.#state.colorMask !== colorMask) {
-      this.gl.colorMask(colorMask, colorMask, colorMask, colorMask);
-      this.#state.colorMask = colorMask;
-    }
+    this.setColorMask(colorMask, colorMask, colorMask, colorMask);
   }
 
   /**
@@ -551,14 +624,38 @@ export default class State extends Base {
    * @param alpha 透明度
    */
   setClearColor(color: ColorLike, alpha?: number) {
-    if (this.#state.clearAlpha !== alpha || this.#state.clearColor !== color) {
-      this.#state.clearColor = color;
-      if (!isUndef(alpha) && !isNull(alpha)) {
-        this.#state.clearAlpha = alpha;
-      } else {
-        this.#state.clearAlpha = color.a as number;
-      }
-      this.gl.clearColor(color.r, color.g, color.b, this.#state.clearAlpha);
+    const nextAlpha = !isUndef(alpha) && !isNull(alpha) ? alpha : (color.a as number);
+    const prev = this.#state.clearColor;
+    if (
+      this.#state.clearAlpha !== nextAlpha ||
+      !prev ||
+      prev.r !== color.r ||
+      prev.g !== color.g ||
+      prev.b !== color.b
+    ) {
+      this.#state.clearColor = { r: color.r, g: color.g, b: color.b, a: nextAlpha };
+      this.#state.clearAlpha = nextAlpha;
+      this.gl.clearColor(color.r, color.g, color.b, nextAlpha);
+    }
+  }
+
+  /**
+   * 设置清除深度缓冲区的深度值
+   */
+  setClearDepth(depth: number) {
+    if (this.#state.clearDepth !== depth) {
+      this.#state.clearDepth = depth;
+      this.gl.clearDepth(depth);
+    }
+  }
+
+  /**
+   * 设置清除模板缓冲区的默认值
+   */
+  setClearStencil(stencil: number) {
+    if (this.#state.clearStencil !== stencil) {
+      this.#state.clearStencil = stencil;
+      this.gl.clearStencil(stencil);
     }
   }
 
@@ -567,15 +664,19 @@ export default class State extends Base {
    * @param cullFace
    */
   setCullFace(cullFace: GLenum) {
-    if (this.#state.cullFace !== cullFace) {
+    const wantEnabled = Boolean(cullFace);
+    if (
+      this.#state.cullFace !== cullFace ||
+      Boolean(this.#state[this.gl.CULL_FACE]) !== wantEnabled
+    ) {
       if (cullFace) {
-        this.gl.enable(this.gl.CULL_FACE);
+        this.enable(this.gl.CULL_FACE);
+        this.gl.cullFace(cullFace);
       } else {
-        this.gl.disable(this.gl.CULL_FACE);
+        this.disable(this.gl.CULL_FACE);
       }
 
       this.#state.cullFace = cullFace;
-      this.gl.cullFace(cullFace);
     }
   }
 
@@ -596,8 +697,9 @@ export default class State extends Base {
    * @param mask
    */
   setDepthMask(mask: boolean) {
-    if (this.#state.depthMask !== mask) {
+    if (this.#state.depthMask !== mask || this.#state.depthWrite !== mask) {
       this.#state.depthMask = mask;
+      this.#state.depthWrite = mask;
       this.gl.depthMask(mask);
     }
   }
@@ -618,13 +720,26 @@ export default class State extends Base {
    * @param state
    */
   setDepthTest(state: boolean) {
-    if (this.#state.depthTest !== state) {
+    if (this.#state.depthTest !== state || this.#state[this.gl.DEPTH_TEST] !== state) {
       this.#state.depthTest = state;
       if (state) {
         this.enable(this.gl.DEPTH_TEST);
       } else {
         this.disable(this.gl.DEPTH_TEST);
       }
+    }
+  }
+
+  /**
+   * 设置深度范围
+   * @param near
+   * @param far
+   */
+  setDepthRange(near: number, far: number) {
+    const prev = this.#state.depthRange;
+    if (!prev || prev[0] !== near || prev[1] !== far) {
+      this.#state.depthRange = [near, far];
+      this.gl.depthRange(near, far);
     }
   }
 
@@ -636,26 +751,52 @@ export default class State extends Base {
    * @param face
    */
   setStencilFunc(cmp: GLenum, ref: GLenum, mask: GLenum, face?: GLenum) {
-    if (
-      this.#state?.stencil?.func?.cmp !== cmp ||
-      this.#state?.stencil?.func?.ref !== ref ||
-      this.#state?.stencil?.func?.mask !== mask
-    ) {
-      if (!this.#state?.stencil) {
-        this.#state.stencil = {} as StateOptions['stencil'];
-      }
-      if (!this.#state?.stencil?.func) {
-        this.#state.stencil.func = {} as StateOptions['stencil']['func'];
-      }
-      this.#state.stencil.func = {
-        ref,
-        mask,
-        cmp,
+    if (!this.#state?.stencil) {
+      this.#state.stencil = {
+        func: {},
+        funcFront: {},
+        funcBack: {},
+        opFront: {},
+        opBack: {},
       };
-      if (face) {
+    }
+    if (!this.#state.stencil.funcFront) this.#state.stencil.funcFront = {};
+    if (!this.#state.stencil.funcBack) this.#state.stencil.funcBack = {};
+
+    const front = this.#state.stencil.funcFront;
+    const back = this.#state.stencil.funcBack;
+
+    let changed = false;
+    if (!face || face === this.gl.FRONT_AND_BACK) {
+      changed =
+        front.cmp !== cmp ||
+        front.ref !== ref ||
+        front.mask !== mask ||
+        back.cmp !== cmp ||
+        back.ref !== ref ||
+        back.mask !== mask;
+    } else if (face === this.gl.FRONT) {
+      changed = front.cmp !== cmp || front.ref !== ref || front.mask !== mask;
+    } else if (face === this.gl.BACK) {
+      changed = back.cmp !== cmp || back.ref !== ref || back.mask !== mask;
+    }
+
+    if (changed) {
+      if (!face || face === this.gl.FRONT_AND_BACK) {
+        this.#state.stencil.func = { ref, mask, cmp };
+        this.#state.stencil.funcFront = { ref, mask, cmp };
+        this.#state.stencil.funcBack = { ref, mask, cmp };
+      } else if (face === this.gl.FRONT) {
+        this.#state.stencil.func = { ref, mask, cmp };
+        this.#state.stencil.funcFront = { ref, mask, cmp };
+      } else if (face === this.gl.BACK) {
+        this.#state.stencil.funcBack = { ref, mask, cmp };
+      }
+
+      if (face && typeof this.gl.stencilFuncSeparate === 'function') {
         this.gl.stencilFuncSeparate(face, cmp, ref, mask);
       } else {
-        this.gl.stencilFunc(cmp, ref, mask);
+        this.gl.stencilFunc?.(cmp, ref, mask);
       }
     }
   }
@@ -668,43 +809,40 @@ export default class State extends Base {
    * @param face
    */
   setStencilOp(fail, zFail, zPass, face?: GLenum) {
-    const flag = false;
+    let flag = false;
 
     if (!this.#state?.stencil) {
       this.#state.stencil = {} as StateOptions['stencil'];
     }
+    if (!this.#state.stencil?.opFront) {
+      this.#state.stencil.opFront = {} as StateOptions['stencil']['opFront'];
+    }
+    if (!this.#state.stencil?.opBack) {
+      this.#state.stencil.opBack = {} as StateOptions['stencil']['opBack'];
+    }
 
     if (!face || face === this.gl.FRONT_AND_BACK) {
-      return (
+      flag =
         this.#state.stencil?.opFront?.fail !== fail ||
         this.#state.stencil?.opFront?.zFail !== zFail ||
         this.#state.stencil?.opFront?.zPass !== zPass ||
         this.#state.stencil?.opBack?.fail !== fail ||
         this.#state.stencil?.opBack?.zFail !== zFail ||
-        this.#state.stencil?.opBack?.zPass !== zPass
-      );
+        this.#state.stencil?.opBack?.zPass !== zPass;
     } else if (face === this.gl.FRONT) {
-      return (
+      flag =
         this.#state.stencil?.opFront?.fail !== fail ||
         this.#state.stencil?.opFront?.zFail !== zFail ||
-        this.#state.stencil?.opFront?.zPass !== zPass
-      );
+        this.#state.stencil?.opFront?.zPass !== zPass;
     } else if (face === this.gl.BACK) {
-      return (
+      flag =
         this.#state.stencil?.opBack?.fail !== fail ||
         this.#state.stencil?.opBack?.zFail !== zFail ||
-        this.#state.stencil?.opBack?.zPass !== zPass
-      );
+        this.#state.stencil?.opBack?.zPass !== zPass;
     }
 
     if (flag) {
       if (face) {
-        if (!this.#state.stencil?.opFront) {
-          this.#state.stencil.opFront = {} as StateOptions['stencil']['opFront'];
-        }
-        if (!this.#state.stencil?.opBack) {
-          this.#state.stencil.opBack = {} as StateOptions['stencil']['opBack'];
-        }
         if (face === this.gl.FRONT_AND_BACK) {
           this.#state.stencil.opFront.fail = fail;
           this.#state.stencil.opFront.zFail = zFail;
@@ -722,7 +860,11 @@ export default class State extends Base {
           this.#state.stencil.opBack.zPass = zPass;
         }
 
-        this.gl.stencilOpSeparate(face, fail, zFail, zPass);
+        if (typeof this.gl.stencilOpSeparate === 'function') {
+          this.gl.stencilOpSeparate(face, fail, zFail, zPass);
+        } else {
+          this.gl.stencilOp?.(fail, zFail, zPass);
+        }
       } else {
         this.#state.stencil.opFront.fail = fail;
         this.#state.stencil.opFront.zFail = zFail;
@@ -741,15 +883,40 @@ export default class State extends Base {
    * @param face
    */
   setStencilMask(mask, face?: GLenum) {
-    if (this.#state.stencil?.mask !== mask) {
+    if (!this.#state?.stencil) {
       this.#state.stencil = {
-        ...this.#state.stencil,
-        mask,
+        func: {},
+        funcFront: {},
+        funcBack: {},
+        opFront: {},
+        opBack: {},
       };
-      if (face) {
+    }
+
+    let changed = false;
+    if (!face || face === this.gl.FRONT_AND_BACK) {
+      changed = this.#state.stencil.maskFront !== mask || this.#state.stencil.maskBack !== mask;
+    } else if (face === this.gl.FRONT) {
+      changed = this.#state.stencil.maskFront !== mask;
+    } else if (face === this.gl.BACK) {
+      changed = this.#state.stencil.maskBack !== mask;
+    }
+
+    if (changed) {
+      if (!face || face === this.gl.FRONT_AND_BACK) {
+        this.#state.stencil.mask = mask;
+        this.#state.stencil.maskFront = mask;
+        this.#state.stencil.maskBack = mask;
+      } else if (face === this.gl.FRONT) {
+        this.#state.stencil.mask = mask;
+        this.#state.stencil.maskFront = mask;
+      } else if (face === this.gl.BACK) {
+        this.#state.stencil.maskBack = mask;
+      }
+      if (face && typeof this.gl.stencilMaskSeparate === 'function') {
         this.gl.stencilMaskSeparate(face, mask);
       } else {
-        this.gl.stencilMask(mask);
+        this.gl.stencilMask?.(mask);
       }
     }
   }
@@ -802,15 +969,40 @@ export default class State extends Base {
   }
 
   /**
-   * 绑定或者解绑 FBO
+   * 绑定或者解绑 FBO（WebGL2 中区分 FRAMEBUFFER / DRAW_FRAMEBUFFER / READ_FRAMEBUFFER 绑定点）
    * @param v
    */
   bindFramebuffer(v: FBOData = {} as FBOData) {
-    const { target = this.gl.FRAMEBUFFER, buffer = null } = v;
-    if (this.#state.framebuffer !== buffer) {
+    const gl = this.gl as any;
+    const { target = gl.FRAMEBUFFER, buffer = null } = v;
+
+    if (target === gl.FRAMEBUFFER) {
+      if (
+        this.#state.framebuffer === buffer &&
+        this.#state.drawFramebuffer === buffer &&
+        this.#state.readFramebuffer === buffer
+      ) {
+        return;
+      }
       this.#state.framebuffer = buffer;
-      this.gl.bindFramebuffer(target, buffer);
+      this.#state.drawFramebuffer = buffer;
+      this.#state.readFramebuffer = buffer;
+    } else if (typeof gl.DRAW_FRAMEBUFFER === 'number' && target === gl.DRAW_FRAMEBUFFER) {
+      if (this.#state.drawFramebuffer === buffer) return;
+      this.#state.drawFramebuffer = buffer;
+      this.#state.framebuffer =
+        this.#state.readFramebuffer === buffer ? buffer : (undefined as any);
+    } else if (typeof gl.READ_FRAMEBUFFER === 'number' && target === gl.READ_FRAMEBUFFER) {
+      if (this.#state.readFramebuffer === buffer) return;
+      this.#state.readFramebuffer = buffer;
+      this.#state.framebuffer =
+        this.#state.drawFramebuffer === buffer ? buffer : (undefined as any);
+    } else {
+      if (this.#state.framebuffer === buffer) return;
+      this.#state.framebuffer = buffer;
     }
+
+    this.gl.bindFramebuffer(target, buffer);
   }
 
   /**
@@ -854,6 +1046,8 @@ export default class State extends Base {
         unpackAlignment: 4,
         flipY: false,
         framebuffer: null,
+        drawFramebuffer: null,
+        readFramebuffer: null,
         textureUnits: [],
         activeTextureUnit: -1,
         activeGeometryId: -1,
@@ -862,6 +1056,8 @@ export default class State extends Base {
         clearColor: new Color(0),
         stencil: {
           func: {},
+          funcFront: {},
+          funcBack: {},
           opFront: {},
           opBack: {},
         },
@@ -873,6 +1069,8 @@ export default class State extends Base {
             [
               'flipY',
               'framebuffer',
+              'drawFramebuffer',
+              'readFramebuffer',
               'textureUnits',
               'activeTextureUnit',
               'activeGeometryId',
@@ -894,5 +1092,58 @@ export default class State extends Base {
       this.#state.textureUnits = [];
       this.#state.boundBuffer = null;
     }
+  }
+
+  /**
+   * 仅清空内部状态缓存，不触发任何 WebGL 调用（不会 unbind 宿主 FBO）
+   */
+  invalidate() {
+    const keys = Object.keys(this.#state);
+    for (let i = 0; i < keys.length; i++) {
+      const key = keys[i];
+      if (!Number.isNaN(Number(key))) {
+        delete this.#state[key];
+      }
+    }
+
+    this.#state.currentProgramId = -1;
+    this.#state.activeGeometryId = -1;
+    this.#state.activeTextureUnit = -1;
+    this.#state.textureUnits = [];
+    this.#state.boundBuffer = null;
+    this.#state.framebuffer = undefined as any;
+    this.#state.drawFramebuffer = undefined as any;
+    this.#state.readFramebuffer = undefined as any;
+    this.#state.viewport = { x: -1, y: -1, width: -1, height: -1 };
+    this.#state.colorMask = undefined as any;
+    this.#state.clearColor = undefined as any;
+    this.#state.clearAlpha = undefined as any;
+    this.#state.clearDepth = undefined;
+    this.#state.clearStencil = undefined;
+    this.#state.blending = undefined as any;
+    this.#state.blendFunc = {} as any;
+    this.#state.blendEquation = {} as any;
+    this.#state.cullFace = undefined as any;
+    this.#state.frontFace = undefined as any;
+    this.#state.depthMask = undefined as any;
+    this.#state.depthWrite = undefined as any;
+    this.#state.depthFunc = undefined as any;
+    this.#state.depthTest = undefined as any;
+    this.#state.depthRange = undefined;
+    this.#state.flipY = undefined as any;
+    this.#state.premultiplyAlpha = undefined as any;
+    this.#state.unpackAlignment = undefined as any;
+    this.#state.anisotropy = undefined as any;
+    this.#state.lineWidth = undefined as any;
+    this.#state.polygonOffset = undefined as any;
+    this.#state.polygonOffsetFactor = undefined as any;
+    this.#state.polygonOffsetUnits = undefined as any;
+    this.#state.stencil = {
+      func: {},
+      funcFront: {},
+      funcBack: {},
+      opFront: {},
+      opBack: {},
+    };
   }
 }

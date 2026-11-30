@@ -1,5 +1,6 @@
 import State from './State';
 import RenderTarget from './RenderTarget';
+import ProgramCache from './ProgramCache';
 import Scene from '../objects/Scene';
 import { isWebGL, isWebGL2, getContext } from '../utils';
 import type { WithNull, WithUndef } from '../types';
@@ -9,7 +10,7 @@ const innerExtensionKeys = [
   'OES_vertex_array_object', // 顶点数组对象
 ] as const;
 
-type InnerExtensionKeys = typeof innerExtensionKeys[number];
+type InnerExtensionKeys = (typeof innerExtensionKeys)[number];
 
 /**
  * 仅在 webgl 1 中使用的扩展，webgl2 直接支持
@@ -46,9 +47,9 @@ const external12ExtensionKeys = [
   'EXT_texture_filter_anisotropic', // 有效各向异性值
 ] as const;
 
-type External1ExtensionKeys = typeof external1ExtensionKeys[number];
-type External2ExtensionKeys = typeof external2ExtensionKeys[number];
-type External12ExtensionKeys = typeof external12ExtensionKeys[number];
+type External1ExtensionKeys = (typeof external1ExtensionKeys)[number];
+type External2ExtensionKeys = (typeof external2ExtensionKeys)[number];
+type External12ExtensionKeys = (typeof external12ExtensionKeys)[number];
 
 type ExternalExtensionKeys =
   | External1ExtensionKeys
@@ -198,7 +199,9 @@ export default class Renderer {
 
   readonly #color: boolean;
 
-  readonly #dpr: number;
+  #dpr: number;
+
+  #programCache?: ProgramCache;
 
   readonly #frustumCull: boolean;
 
@@ -294,7 +297,9 @@ export default class Renderer {
     }
 
     this.#state.flipY = Boolean(flipY);
-    this.#state.setViewport(viewport[2], viewport[3], viewport[0], viewport[1]);
+    if (viewport && viewport.length >= 4) {
+      this.#state.setViewport(viewport[2], viewport[3], viewport[0], viewport[1]);
+    }
     this.#state.premultiplyAlpha = this.#premultipliedAlpha;
 
     this.#color = true;
@@ -440,12 +445,58 @@ export default class Renderer {
   }
 
   /**
-   * 获取 canvas 画布大小
+   * 获取当前设备像素比
+   */
+  get dpr(): number {
+    return this.#dpr;
+  }
+
+  /**
+   * 设置设备像素比并同步逻辑宽高
+   */
+  setDpr(dpr: number) {
+    if (typeof dpr === 'number' && Number.isFinite(dpr) && dpr > 0) {
+      this.#dpr = dpr;
+      this.width = this.gl.canvas.width / this.#dpr;
+      this.height = this.gl.canvas.height / this.#dpr;
+    }
+  }
+
+  /**
+   * 按当前 window.devicePixelRatio 重新计算设备像素比
+   */
+  updateDpr(): number {
+    const nextDpr =
+      typeof window !== 'undefined' &&
+      typeof window.devicePixelRatio === 'number' &&
+      window.devicePixelRatio > 0
+        ? window.devicePixelRatio
+        : 1;
+    if (nextDpr !== this.#dpr) {
+      this.setDpr(nextDpr);
+    }
+    return this.#dpr;
+  }
+
+  /**
+   * 获取 Renderer 级共享程序缓存（惰性创建，可跨图层/Pass 复用 Program）
+   */
+  get programCache(): ProgramCache {
+    if (!this.#programCache) {
+      this.#programCache = new ProgramCache(this);
+    }
+    return this.#programCache;
+  }
+
+  /**
+   * 获取 canvas 画布大小（画布隐藏 clientWidth/clientHeight 为 0 时回退至 width/dpr）
    */
   get size() {
+    const canvas = this.canvas as HTMLCanvasElement;
+    const dpr = this.#dpr || 1;
     return {
-      width: 'clientWidth' in this.canvas ? this.canvas.clientWidth : this.canvas.width,
-      height: 'clientHeight' in this.canvas ? this.canvas.clientHeight : this.canvas.height,
+      width: ('clientWidth' in canvas && canvas.clientWidth) || canvas.width / dpr,
+      height: ('clientHeight' in canvas && canvas.clientHeight) || canvas.height / dpr,
     };
   }
 
@@ -495,13 +546,15 @@ export default class Renderer {
    * @param extFunc
    */
   getExtension(extension, method, extFunc) {
-    const func = this.gl[method];
-    if (method && func) return func.bind(this.gl);
+    const func = method ? this.gl[method] : undefined;
+    if (method && typeof func === 'function') return func.bind(this.gl);
     if (!this.#extensions[extension]) {
       this.#extensions[extension] = this.gl.getExtension(extension);
     }
     const ef = this.#extensions[extension];
-    return method ? (ef ? ef[extFunc].bind(ef) : null) : ef;
+    if (!method) return ef;
+    const fallback = ef ? ef[extFunc] : undefined;
+    return typeof fallback === 'function' ? fallback.bind(ef) : null;
   }
 
   /**
@@ -603,6 +656,13 @@ export default class Renderer {
     vao: WithNull<WebGLVertexArrayObject | WebGLVertexArrayObjectOES> = null,
   ) {
     this.#state.reset(force);
-    this.bindVertexArray(vao);
+    this.bindVertexArray?.(vao);
+  }
+
+  /**
+   * 仅失效内部状态缓存，不触发任何 WebGL 调用（不会破坏宿主当前绑定的 FBO）
+   */
+  invalidateState() {
+    this.#state.invalidate();
   }
 }

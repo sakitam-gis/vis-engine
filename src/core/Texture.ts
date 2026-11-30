@@ -61,7 +61,7 @@ export interface TextureOptions extends ResourceOptions {
   type: number;
 
   /**
-   * 配置是否启用 `mipmap`，默认为`true`
+   * 配置是否启用 `mipmap`，默认为 `false`
    * `generateMipmaps`会自动生成若干小尺寸的纹理，根据当前三维物体在屏幕上的大小来自动选择最合适的尺寸。
    * 在 `webgl2` 使用`mipmap` 不再强制要求纹理的长度和宽度必须是2的整数次幂。
    */
@@ -117,6 +117,135 @@ export interface TextureState {
 }
 
 export const emptyPixel = new Uint8Array(4);
+
+/**
+ * 估算纹理占用的 GPU 显存字节数（含可选 mipmap 链开销）
+ */
+export function computeTextureByteLength(
+  gl: WebGLRenderingContext | WebGL2RenderingContext,
+  width: number,
+  height: number,
+  depth: number,
+  format: number,
+  internalFormat: number,
+  type: number,
+  hasMipmaps = false,
+): number {
+  if (!(width > 0 && height > 0 && depth > 0)) return 0;
+  const g = gl as any;
+
+  let bytesPerPixel = 0;
+  // WebGL2 sized internal formats
+  if (
+    internalFormat === g.RGBA32F ||
+    internalFormat === g.RGBA32I ||
+    internalFormat === g.RGBA32UI
+  ) {
+    bytesPerPixel = 16;
+  } else if (
+    internalFormat === g.RGB32F ||
+    internalFormat === g.RGB32I ||
+    internalFormat === g.RGB32UI
+  ) {
+    bytesPerPixel = 12;
+  } else if (
+    internalFormat === g.RG32F ||
+    internalFormat === g.RG32I ||
+    internalFormat === g.RG32UI ||
+    internalFormat === g.RGBA16F ||
+    internalFormat === g.RGBA16I ||
+    internalFormat === g.RGBA16UI
+  ) {
+    bytesPerPixel = 8;
+  } else if (
+    internalFormat === g.RGB16F ||
+    internalFormat === g.RGB16I ||
+    internalFormat === g.RGB16UI
+  ) {
+    bytesPerPixel = 6;
+  } else if (
+    internalFormat === g.R32F ||
+    internalFormat === g.R32I ||
+    internalFormat === g.R32UI ||
+    internalFormat === g.RG16F ||
+    internalFormat === g.RG16I ||
+    internalFormat === g.RG16UI ||
+    internalFormat === g.RGBA8 ||
+    internalFormat === g.SRGB8_ALPHA8 ||
+    internalFormat === g.RGBA8I ||
+    internalFormat === g.RGBA8UI ||
+    internalFormat === g.DEPTH24_STENCIL8 ||
+    internalFormat === g.DEPTH_COMPONENT32F
+  ) {
+    bytesPerPixel = 4;
+  } else if (
+    internalFormat === g.RGB8 ||
+    internalFormat === g.SRGB8 ||
+    internalFormat === g.DEPTH_COMPONENT24
+  ) {
+    bytesPerPixel = 3;
+  } else if (
+    internalFormat === g.R16F ||
+    internalFormat === g.R16I ||
+    internalFormat === g.R16UI ||
+    internalFormat === g.RG8 ||
+    internalFormat === g.RG8I ||
+    internalFormat === g.RG8UI ||
+    internalFormat === g.DEPTH_COMPONENT16
+  ) {
+    bytesPerPixel = 2;
+  } else if (
+    internalFormat === g.R8 ||
+    internalFormat === g.R8I ||
+    internalFormat === g.R8UI ||
+    internalFormat === g.R8_SNORM
+  ) {
+    bytesPerPixel = 1;
+  }
+
+  if (bytesPerPixel === 0) {
+    if (
+      type === g.UNSIGNED_SHORT_5_6_5 ||
+      type === g.UNSIGNED_SHORT_4_4_4_4 ||
+      type === g.UNSIGNED_SHORT_5_5_5_1
+    ) {
+      bytesPerPixel = 2;
+    } else if (type === g.UNSIGNED_INT_24_8 || type === g.UNSIGNED_INT_2_10_10_10_REV) {
+      bytesPerPixel = 4;
+    } else {
+      let channels = 4;
+      if (format === g.RGBA || format === g.RGBA_INTEGER) channels = 4;
+      else if (format === g.RGB || format === g.RGB_INTEGER) channels = 3;
+      else if (format === g.RG || format === g.RG_INTEGER || format === g.LUMINANCE_ALPHA)
+        channels = 2;
+      else if (
+        format === g.RED ||
+        format === g.RED_INTEGER ||
+        format === g.LUMINANCE ||
+        format === g.ALPHA ||
+        format === g.DEPTH_COMPONENT
+      ) {
+        channels = 1;
+      }
+
+      let bytesPerComponent = 1;
+      if (type === g.FLOAT || type === g.UNSIGNED_INT || type === g.INT) {
+        bytesPerComponent = 4;
+      } else if (
+        type === g.HALF_FLOAT ||
+        type === 0x8d61 /* HALF_FLOAT_OES */ ||
+        type === g.UNSIGNED_SHORT ||
+        type === g.SHORT
+      ) {
+        bytesPerComponent = 2;
+      }
+      bytesPerPixel = channels * bytesPerComponent;
+    }
+  }
+
+  const base = width * height * depth * bytesPerPixel;
+  return hasMipmaps ? Math.ceil((base * 4) / 3) : base;
+}
 
 /**
  * 纹理
@@ -179,6 +308,7 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
    */
   constructor(renderer: Renderer, options: Partial<T> = {}, needsUpdate = true) {
     const { gl } = renderer;
+    const generateMipmaps = options.generateMipmaps ?? false;
     const defaultOptions = {
       target: gl.TEXTURE_2D,
       type: gl.UNSIGNED_BYTE,
@@ -186,8 +316,8 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
       internalFormat: options.format || gl.RGBA,
       wrapS: gl.CLAMP_TO_EDGE,
       wrapT: gl.CLAMP_TO_EDGE,
-      generateMipmaps: true,
-      minFilter: gl.LINEAR,
+      generateMipmaps,
+      minFilter: generateMipmaps ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR,
       magFilter: gl.LINEAR,
       premultiplyAlpha: false,
       unpackAlignment: 4,
@@ -334,11 +464,20 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
       this.rendererState.anisotropy = this.options.anisotropy;
     }
 
+    let generatedMipmaps = false;
+    let allocatedWidth = this.width;
+    let allocatedHeight = this.height;
+    let allocatedFormat = this.options.format as GLenum;
+    let allocatedInternalFormat = this.options.internalFormat as GLenum;
+    let allocatedType = this.options.type as GLenum;
+
     if (this.image) {
       if (this.image.width) {
         this.width = this.image.width;
         this.height = this.image.height;
       }
+      allocatedWidth = this.width;
+      allocatedHeight = this.height;
 
       if (this.renderer.isWebGL2 && isNumber(this.options.offset)) {
         this.gl.texImage2D(
@@ -379,16 +518,26 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
       }
 
       if (this.options.generateMipmaps) {
-        if (
-          this.renderer.isWebGL2 ||
-          (isPowerOfTwo(this.image.width) && isPowerOfTwo(this.image.height))
-        ) {
+        if (this.renderer.isWebGL2 || (isPowerOfTwo(this.width) && isPowerOfTwo(this.height))) {
           this.gl.generateMipmap(this.target);
+          generatedMipmaps = true;
         } else {
           this.options.generateMipmaps = false;
           this.options.wrapS = this.gl.CLAMP_TO_EDGE;
-          this.options.wrapT = this.options.wrapS;
+          this.options.wrapT = this.gl.CLAMP_TO_EDGE;
           this.options.minFilter = this.gl.LINEAR;
+          if (this.#state.wrapS !== this.gl.CLAMP_TO_EDGE) {
+            this.gl.texParameteri(this.target, this.gl.TEXTURE_WRAP_S, this.gl.CLAMP_TO_EDGE);
+            this.#state.wrapS = this.gl.CLAMP_TO_EDGE;
+          }
+          if (this.#state.wrapT !== this.gl.CLAMP_TO_EDGE) {
+            this.gl.texParameteri(this.target, this.gl.TEXTURE_WRAP_T, this.gl.CLAMP_TO_EDGE);
+            this.#state.wrapT = this.gl.CLAMP_TO_EDGE;
+          }
+          if (this.#state.minFilter !== this.gl.LINEAR) {
+            this.gl.texParameteri(this.target, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
+            this.#state.minFilter = this.gl.LINEAR;
+          }
         }
       }
     } else {
@@ -406,6 +555,11 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
             this.options.offset,
           );
         } else {
+          allocatedWidth = 1;
+          allocatedHeight = 1;
+          allocatedFormat = this.gl.RGBA;
+          allocatedInternalFormat = this.gl.RGBA;
+          allocatedType = this.gl.UNSIGNED_BYTE;
           this.gl.texImage2D(
             this.target,
             0,
@@ -433,6 +587,11 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
             null,
           );
         } else {
+          allocatedWidth = 1;
+          allocatedHeight = 1;
+          allocatedFormat = this.gl.RGBA;
+          allocatedInternalFormat = this.gl.RGBA;
+          allocatedType = this.gl.UNSIGNED_BYTE;
           this.gl.texImage2D(
             this.target,
             0,
@@ -447,6 +606,16 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
         }
       }
     }
+    this.byteLength = computeTextureByteLength(
+      this.gl,
+      allocatedWidth,
+      allocatedHeight,
+      1,
+      allocatedFormat,
+      allocatedInternalFormat,
+      allocatedType,
+      generatedMipmaps,
+    );
     this.#state.image = this.image;
     this.#state.version += 1;
   }
@@ -456,26 +625,41 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
    * @param unit 纹理单位，默认为 `this.textureUnit`
    */
   bind(unit = this.textureUnit) {
-    if (this.rendererState.textureUnits[this.rendererState.activeTextureUnit] === this.id) return;
+    if (
+      this.rendererState.activeTextureUnit === unit &&
+      this.rendererState.textureUnits[unit] === this.id
+    ) {
+      this.textureUnit = unit;
+      return;
+    }
+    this.rendererState.setActiveTexture(unit);
     this.textureUnit = unit;
-    this.rendererState.textureUnits[this.textureUnit] = this.id;
+    this.rendererState.textureUnits[unit] = this.id;
     this.gl.bindTexture(this.target, this.handle);
   }
 
   /**
-   * 解绑纹理
+   * 解绑纹理（经影子状态机切换活动纹理单元，避免 activeTextureUnit 与真实状态失步）
    */
   unbind() {
-    this.gl.activeTexture(this.gl.TEXTURE0 + this.textureUnit);
+    this.rendererState.setActiveTexture(this.textureUnit);
     this.gl.bindTexture(this.target, null);
     delete this.rendererState.textureUnits[this.textureUnit];
   }
 
   /**
-   * 销毁纹理
+   * 销毁纹理（仅清理影子缓存槽位并交由 `gl.deleteTexture` 自动解绑自身，避免切纹理单元误解绑其他或宿主纹理）
    */
   destroy() {
-    this.unbind();
+    const units = this.rendererState?.textureUnits;
+    if (Array.isArray(units)) {
+      for (let i = 0; i < units.length; i++) {
+        if (units[i] === this.id) {
+          delete units[i];
+        }
+      }
+    }
+    this.byteLength = 0;
     super.destroy();
   }
 
@@ -483,6 +667,7 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
    * 移除相关状态
    */
   removeStats() {
+    this.byteLength = 0;
     this.#state = {
       version: -1,
     } as TextureState;

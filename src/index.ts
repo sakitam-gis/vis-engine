@@ -30,9 +30,22 @@ import Box, { BoxOptions } from './geometries/Box';
 import Program, { ProgramOptions, ProgramRenderState, Uniforms, UniformData } from './core/Program';
 
 import Resource, { ResourceOptions } from './core/Resource';
-import Texture, { TextureOptions } from './core/Texture';
+import Texture, { TextureOptions, computeTextureByteLength } from './core/Texture';
+import ExternalTexture from './core/ExternalTexture';
 import Texture3D, { Texture3DOptions } from './core/Texture3D';
 import DataTexture, { DataTextureOptions } from './core/DataTexture';
+import GLStateScope, {
+  GLStateScopeOptions,
+  TextureCaptureMode,
+  hasActiveGLStateScope,
+  invalidateRendererState,
+} from './core/GLStateScope';
+import ProgramCache, {
+  ProgramCacheStats,
+  expandShaderIncludes,
+  upgradeVertexShaderTo300,
+  upgradeFragmentShaderTo300,
+} from './core/ProgramCache';
 
 import Camera, { CameraOptions, CameraType, Bounds } from './cameras/Camera';
 import PerspectiveCamera from './cameras/PerspectiveCamera';
@@ -69,8 +82,17 @@ export {
   Geometry,
   Program,
   Texture,
+  computeTextureByteLength,
+  ExternalTexture,
   Texture3D,
   DataTexture,
+  GLStateScope,
+  hasActiveGLStateScope,
+  invalidateRendererState,
+  ProgramCache,
+  expandShaderIncludes,
+  upgradeVertexShaderTo300,
+  upgradeFragmentShaderTo300,
   Box,
   Plane,
   BlendType,
@@ -82,6 +104,9 @@ export type {
   Attachment,
   BoxOptions,
   DataType,
+  GLStateScopeOptions,
+  TextureCaptureMode,
+  ProgramCacheStats,
   RafOptions,
   TextureOptions,
   Texture3DOptions,

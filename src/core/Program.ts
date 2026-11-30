@@ -27,39 +27,91 @@ function flatten(a) {
   return value;
 }
 
-function setUniform(gl: WebGLRenderingContext, type: number, location: WebGLUniformLocation, value: any) {
-  value = value.length ? flatten(value) : value;
-  const isArray = value.length;
+function arraysEqual(a: ArrayLike<number>, b: ArrayLike<number>): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0, len = a.length; i < len; i++) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
+function setUniform(
+  gl: WebGLRenderingContext,
+  type: number,
+  location: WebGLUniformLocation,
+  value: any,
+  stateMap?: Map<WebGLUniformLocation, any>,
+) {
+  let uniformValue = value.length ? flatten(value) : value;
+  if (uniformValue instanceof Float64Array) {
+    let cached = arrayCacheF32[uniformValue.length];
+    if (!cached) {
+      cached = new Float32Array(uniformValue.length);
+      arrayCacheF32[uniformValue.length] = cached;
+    }
+    cached.set(uniformValue);
+    uniformValue = cached;
+  }
+  const isArray = uniformValue.length;
+
+  if (stateMap && location) {
+    const cached = stateMap.get(location);
+    if (isArray) {
+      if (cached === undefined || cached.length !== uniformValue.length) {
+        const copy =
+          uniformValue instanceof Float32Array
+            ? new Float32Array(uniformValue)
+            : uniformValue instanceof Int32Array
+            ? new Int32Array(uniformValue)
+            : Array.from(uniformValue);
+        stateMap.set(location, copy);
+      } else {
+        if (arraysEqual(cached, uniformValue)) return;
+        if (typeof cached.set === 'function') {
+          cached.set(uniformValue);
+        } else {
+          for (let i = 0; i < uniformValue.length; i++) {
+            cached[i] = uniformValue[i];
+          }
+        }
+      }
+    } else {
+      if (cached === uniformValue) return;
+      stateMap.set(location, uniformValue);
+    }
+  }
 
   switch (type) {
     case WebGLRenderingContext.FLOAT: // 5126
-      return isArray ? gl.uniform1fv(location, value) : gl.uniform1f(location, value); // FLOAT
+      return isArray ? gl.uniform1fv(location, uniformValue) : gl.uniform1f(location, uniformValue); // FLOAT
     case WebGLRenderingContext.FLOAT_VEC2: // 35664
-      return gl.uniform2fv(location, value); // FLOAT_VEC2
+      return gl.uniform2fv(location, uniformValue); // FLOAT_VEC2
     case WebGLRenderingContext.FLOAT_VEC3: // 35665
-      return gl.uniform3fv(location, value); // FLOAT_VEC3
+      return gl.uniform3fv(location, uniformValue); // FLOAT_VEC3
     case WebGLRenderingContext.FLOAT_VEC4:
-      return gl.uniform4fv(location, value); // FLOAT_VEC4
+      return gl.uniform4fv(location, uniformValue); // FLOAT_VEC4
     case WebGLRenderingContext.BOOL: // BOOL
     case WebGLRenderingContext.INT: // INT
     case WebGLRenderingContext.SAMPLER_2D: // SAMPLER_2D
     case WebGLRenderingContext.SAMPLER_CUBE: // SAMPLER_CUBE
-      return isArray ? gl.uniform1iv(location, value) : gl.uniform1i(location, value); // SAMPLER_CUBE
+    case 0x8b5f: // SAMPLER_3D
+    case 0x8dc1: // SAMPLER_2D_ARRAY
+      return isArray ? gl.uniform1iv(location, uniformValue) : gl.uniform1i(location, uniformValue);
     case WebGLRenderingContext.BOOL_VEC2: // BOOL_VEC2
     case WebGLRenderingContext.INT_VEC2: // INT_VEC2
-      return gl.uniform2iv(location, value); // INT_VEC2
+      return gl.uniform2iv(location, uniformValue); // INT_VEC2
     case WebGLRenderingContext.BOOL_VEC3: // BOOL_VEC3
     case WebGLRenderingContext.INT_VEC3: // INT_VEC3
-      return gl.uniform3iv(location, value); // INT_VEC3
+      return gl.uniform3iv(location, uniformValue); // INT_VEC3
     case WebGLRenderingContext.BOOL_VEC4: // BOOL_VEC4
     case WebGLRenderingContext.INT_VEC4: // INT_VEC4
-      return gl.uniform4iv(location, value); // INT_VEC4
+      return gl.uniform4iv(location, uniformValue); // INT_VEC4
     case WebGLRenderingContext.FLOAT_MAT2: // FLOAT_MAT2
-      return gl.uniformMatrix2fv(location, false, value); // FLOAT_MAT2
+      return gl.uniformMatrix2fv(location, false, uniformValue); // FLOAT_MAT2
     case WebGLRenderingContext.FLOAT_MAT3: // FLOAT_MAT3
-      return gl.uniformMatrix3fv(location, false, value); // FLOAT_MAT3
+      return gl.uniformMatrix3fv(location, false, uniformValue); // FLOAT_MAT3
     case WebGLRenderingContext.FLOAT_MAT4: // FLOAT_MAT4
-      return gl.uniformMatrix4fv(location, false, value); // FLOAT_MAT4
+      return gl.uniformMatrix4fv(location, false, uniformValue); // FLOAT_MAT4
   }
 }
 
@@ -327,9 +379,15 @@ export default class Program extends Resource<ProgramOptions> {
 
   #attributeLocations: Map<any, any>;
 
+  #uniformState: Map<WebGLUniformLocation, any>;
+
   #vs: VertexShader;
 
   #fs: FragmentShader;
+
+  #ownsVertex = false;
+
+  #ownsFragment = false;
 
   #renderState: Partial<ProgramRenderState>;
 
@@ -353,6 +411,7 @@ export default class Program extends Resource<ProgramOptions> {
       blendEquation,
     } = options;
     this.id = id || uid('program');
+    this.#uniformState = new Map();
     const defs: string[] = [
       ...getDefines({
         ...options,
@@ -362,22 +421,55 @@ export default class Program extends Resource<ProgramOptions> {
     ].map((str) => (!str.startsWith('#define ') ? '#define '.concat(str) : str));
 
     if (!vertexShader || !fragmentShader) {
+      this.delete();
       throw new Error(`Program: ${this.id}：must provide vertexShader and fragmentShader`);
     }
 
-    this.#vs = typeof vertexShader === 'string' ? new VertexShader(renderer, parseShader(vertexShader, defs), includes) : vertexShader;
-    this.#fs = typeof fragmentShader === 'string' ? new FragmentShader(renderer, parseShader(fragmentShader, defs), includes) : fragmentShader;
+    this.#ownsVertex = typeof vertexShader === 'string';
+    this.#ownsFragment = typeof fragmentShader === 'string';
 
-    this.gl.attachShader(this.handle, this.#vs.handle);
-    this.gl.attachShader(this.handle, this.#fs.handle);
-    this.gl.linkProgram(this.handle);
-    this.gl.validateProgram(this.handle);
-    if (!this.gl.getProgramParameter(this.handle, this.gl.LINK_STATUS)) {
-      throw new Error(
-        'Program:'
-          .concat(this.id, ': Error linking ')
-          .concat(this.gl.getProgramInfoLog(this.handle) as string),
-      );
+    try {
+      if (!this.handle) {
+        throw new Error(`Program:${this.id}: unable to allocate WebGLProgram`);
+      }
+
+      this.#vs = this.#ownsVertex
+        ? new VertexShader(renderer, parseShader(vertexShader as string, defs), includes, true)
+        : (vertexShader as VertexShader);
+      this.#fs = this.#ownsFragment
+        ? new FragmentShader(renderer, parseShader(fragmentShader as string, defs), includes, true)
+        : (fragmentShader as FragmentShader);
+
+      this.gl.attachShader(this.handle, this.#vs.handle);
+      this.gl.attachShader(this.handle, this.#fs.handle);
+      this.gl.linkProgram(this.handle);
+      if (!this.gl.getProgramParameter(this.handle, this.gl.LINK_STATUS)) {
+        this.#vs.validate();
+        this.#fs.validate();
+        throw new Error(
+          'Program:'
+            .concat(this.id, ': Error linking ')
+            .concat(this.gl.getProgramInfoLog(this.handle) as string),
+        );
+      }
+
+      this.gl.detachShader?.(this.handle, this.#vs.handle);
+      this.gl.detachShader?.(this.handle, this.#fs.handle);
+      if (this.#ownsVertex) {
+        this.#vs.destroy();
+      }
+      if (this.#ownsFragment) {
+        this.#fs.destroy();
+      }
+    } catch (error) {
+      if (this.#ownsVertex) {
+        this.#vs?.destroy();
+      }
+      if (this.#ownsFragment) {
+        this.#fs?.destroy();
+      }
+      this.delete();
+      throw error;
     }
 
     this.uniforms = uniforms;
@@ -439,9 +531,10 @@ export default class Program extends Resource<ProgramOptions> {
   }
 
   /**
-   *
+   * 激活并上传当前 Program 的 uniforms 与渲染状态
    */
-  use() {
+  use(): boolean {
+    if (!this.handle) return false;
     const programActive = this.rendererState.currentProgramId === this.id;
     let textureUnit = -1;
     if (!programActive) {
@@ -455,12 +548,16 @@ export default class Program extends Resource<ProgramOptions> {
       const uniform = this.uniforms[name];
 
       if (!uniform) {
-        console.warn('Program:'.concat(this.id, ': Active uniform ').concat(name, ' has not been supplied'));
+        console.warn(
+          'Program:'.concat(this.id, ': Active uniform ').concat(name, ' has not been supplied'),
+        );
         return;
       }
 
       if (uniform && (isUndef(uniform.value) || isNull(uniform.value))) {
-        console.warn('Program:'.concat(this.id, ': Uniform ').concat(name, ' is missing a value parameter'));
+        console.warn(
+          'Program:'.concat(this.id, ': Uniform ').concat(name, ' is missing a value parameter'),
+        );
         return;
       }
 
@@ -469,7 +566,13 @@ export default class Program extends Resource<ProgramOptions> {
       if (value instanceof Texture) {
         textureUnit += 1;
         uniform.value.update(textureUnit);
-        return setUniform(this.gl, activeUniform.type, location.location, textureUnit);
+        return setUniform(
+          this.gl,
+          activeUniform.type,
+          location.location,
+          textureUnit,
+          this.#uniformState,
+        );
       }
 
       if (value instanceof Matrix || value instanceof Vector) {
@@ -486,13 +589,20 @@ export default class Program extends Resource<ProgramOptions> {
           v.update(textureUnit);
           units.push(textureUnit);
         }
-        return setUniform(this.gl, activeUniform.type, location.location, units);
+        return setUniform(
+          this.gl,
+          activeUniform.type,
+          location.location,
+          units,
+          this.#uniformState,
+        );
       }
 
-      setUniform(this.gl, activeUniform.type, location.location, value);
+      setUniform(this.gl, activeUniform.type, location.location, value, this.#uniformState);
     });
 
     this.applyState();
+    return true;
   }
 
   /**
@@ -542,7 +652,9 @@ export default class Program extends Resource<ProgramOptions> {
    * 使用此 Program
    */
   bind() {
+    if (!this.handle) return;
     this.gl.useProgram(this.handle);
+    this.rendererState.currentProgramId = this.id;
   }
 
   /**
@@ -550,6 +662,9 @@ export default class Program extends Resource<ProgramOptions> {
    */
   unbind() {
     this.gl.useProgram(null);
+    if (this.rendererState.currentProgramId === this.id) {
+      this.rendererState.currentProgramId = -1;
+    }
   }
 
   createHandle() {
@@ -557,8 +672,13 @@ export default class Program extends Resource<ProgramOptions> {
   }
 
   deleteHandle() {
-    this.gl.deleteProgram(this.handle);
+    if (this.handle) {
+      this.gl.deleteProgram(this.handle);
+    }
   }
+
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
+  removeStats() {}
 
   #assignUniforms(uniforms = {}) {
     const numUniforms = this.gl.getProgramParameter(this.handle, this.gl.ACTIVE_UNIFORMS);
@@ -577,7 +697,7 @@ export default class Program extends Resource<ProgramOptions> {
         uniformData.isStructArray = true;
         uniformData.structIndex = Number(split[1]);
         uniformData.structProperty = split[2];
-      } else if (split.length === 2 && isNaN(Number(split[1]))){
+      } else if (split.length === 2 && isNaN(Number(split[1]))) {
         uniformData.isStruct = true;
         uniformData.structProperty = split[1];
       }
@@ -607,7 +727,18 @@ export default class Program extends Resource<ProgramOptions> {
    * 销毁此`Program`
    */
   destroy() {
-    this.unbind();
-    this.deleteHandle();
+    if (this.rendererState.currentProgramId === this.id) {
+      this.unbind();
+    }
+    this.delete();
+    if (this.#ownsVertex) {
+      this.#vs?.destroy();
+    }
+    if (this.#ownsFragment) {
+      this.#fs?.destroy();
+    }
+    this.#uniformState.clear();
+    this.#uniformLocations.clear();
+    this.#attributeLocations.clear();
   }
 }

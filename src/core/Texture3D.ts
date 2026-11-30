@@ -1,5 +1,10 @@
 import { isPowerOfTwo } from '../utils/math';
-import Texture, { emptyPixel, TextureState, TextureOptions } from './Texture';
+import Texture, {
+  computeTextureByteLength,
+  emptyPixel,
+  TextureState,
+  TextureOptions,
+} from './Texture';
 import Renderer from './Renderer';
 import { isNumber } from '../utils';
 
@@ -93,6 +98,7 @@ export default class Texture3D extends Texture<Texture3DOptions> {
    */
   constructor(renderer: Renderer, options: Partial<Texture3DOptions> = {}) {
     const gl = renderer.gl as WebGL2RenderingContext;
+    const generateMipmaps = options.generateMipmaps ?? false;
     const defaultOptions = {
       target: gl.TEXTURE_3D,
       type: gl.UNSIGNED_BYTE,
@@ -101,8 +107,8 @@ export default class Texture3D extends Texture<Texture3DOptions> {
       wrapS: gl.CLAMP_TO_EDGE,
       wrapT: gl.CLAMP_TO_EDGE,
       wrapR: gl.CLAMP_TO_EDGE,
-      generateMipmaps: true,
-      minFilter: gl.LINEAR,
+      generateMipmaps,
+      minFilter: generateMipmaps ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR,
       magFilter: gl.LINEAR,
       premultiplyAlpha: false,
       unpackAlignment: 4,
@@ -239,11 +245,21 @@ export default class Texture3D extends Texture<Texture3DOptions> {
       this.rendererState.anisotropy = this.options.anisotropy;
     }
 
+    let generatedMipmaps = false;
+    let allocatedWidth = this.width;
+    let allocatedHeight = this.height;
+    let allocatedDepth = this.depth;
+    let allocatedFormat = this.options.format as GLenum;
+    let allocatedInternalFormat = this.options.internalFormat as GLenum;
+    let allocatedType = this.options.type as GLenum;
+
     if (this.image) {
       if (this.image.width) {
         this.width = this.image.width;
         this.height = this.image.height;
       }
+      allocatedWidth = this.width;
+      allocatedHeight = this.height;
 
       if (this.renderer.isWebGL2 && isNumber(this.options.offset)) {
         this.gl.texImage3D(
@@ -260,46 +276,41 @@ export default class Texture3D extends Texture<Texture3DOptions> {
           this.options.offset,
         );
       } else {
-        if (ArrayBuffer.isView(this.image)) {
-          this.gl.texImage3D(
-            this.target,
-            this.options.level as GLenum,
-            this.options.internalFormat as GLenum,
-            this.width,
-            this.height,
-            this.depth,
-            0,
-            this.options.format as GLenum,
-            this.options.type as GLenum,
-            this.image,
-          );
-        } else {
-          this.gl.texImage3D(
-            this.target,
-            this.options.level as GLenum,
-            this.options.internalFormat as GLenum,
-            this.width,
-            this.height,
-            this.depth,
-            0,
-            this.options.format as GLenum,
-            this.options.type as GLenum,
-            this.image,
-          );
-        }
+        this.gl.texImage3D(
+          this.target,
+          this.options.level as GLenum,
+          this.options.internalFormat as GLenum,
+          this.width,
+          this.height,
+          this.depth,
+          0,
+          this.options.format as GLenum,
+          this.options.type as GLenum,
+          this.image,
+        );
       }
 
       if (this.options.generateMipmaps) {
-        if (
-          this.renderer.isWebGL2 ||
-          (isPowerOfTwo(this.image.width) && isPowerOfTwo(this.image.height))
-        ) {
+        if (this.renderer.isWebGL2 || (isPowerOfTwo(this.width) && isPowerOfTwo(this.height))) {
           this.gl.generateMipmap(this.target);
+          generatedMipmaps = true;
         } else {
           this.options.generateMipmaps = false;
           this.options.wrapS = this.gl.CLAMP_TO_EDGE;
-          this.options.wrapT = this.options.wrapS;
+          this.options.wrapT = this.gl.CLAMP_TO_EDGE;
           this.options.minFilter = this.gl.LINEAR;
+          if (this.#state.wrapS !== this.gl.CLAMP_TO_EDGE) {
+            this.gl.texParameteri(this.target, this.gl.TEXTURE_WRAP_S, this.gl.CLAMP_TO_EDGE);
+            this.#state.wrapS = this.gl.CLAMP_TO_EDGE;
+          }
+          if (this.#state.wrapT !== this.gl.CLAMP_TO_EDGE) {
+            this.gl.texParameteri(this.target, this.gl.TEXTURE_WRAP_T, this.gl.CLAMP_TO_EDGE);
+            this.#state.wrapT = this.gl.CLAMP_TO_EDGE;
+          }
+          if (this.#state.minFilter !== this.gl.LINEAR) {
+            this.gl.texParameteri(this.target, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
+            this.#state.minFilter = this.gl.LINEAR;
+          }
         }
       }
     } else {
@@ -317,6 +328,12 @@ export default class Texture3D extends Texture<Texture3DOptions> {
           null,
         );
       } else {
+        allocatedWidth = 1;
+        allocatedHeight = 1;
+        allocatedDepth = Math.max(1, this.depth || 1);
+        allocatedFormat = this.gl.RGBA;
+        allocatedInternalFormat = this.gl.RGBA;
+        allocatedType = this.gl.UNSIGNED_BYTE;
         this.gl.texImage3D(
           this.target,
           0,
@@ -331,6 +348,16 @@ export default class Texture3D extends Texture<Texture3DOptions> {
         );
       }
     }
+    this.byteLength = computeTextureByteLength(
+      this.gl,
+      allocatedWidth,
+      allocatedHeight,
+      allocatedDepth,
+      allocatedFormat,
+      allocatedInternalFormat,
+      allocatedType,
+      generatedMipmaps,
+    );
     this.#state.image = this.image;
     this.#state.version += 1;
   }
@@ -339,6 +366,7 @@ export default class Texture3D extends Texture<Texture3DOptions> {
    * 移除相关状态
    */
   removeStats() {
+    this.byteLength = 0;
     this.#state = {
       version: -1,
     } as Texture3DState;

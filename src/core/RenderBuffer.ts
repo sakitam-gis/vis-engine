@@ -47,7 +47,10 @@ export default class RenderBuffer extends Resource<RenderBufferOptions> {
 
   #internalFormat: GLenum;
 
-  constructor(renderer: Renderer, options: Partial<RenderBufferOptions> = {} as RenderBufferOptions) {
+  constructor(
+    renderer: Renderer,
+    options: Partial<RenderBufferOptions> = {} as RenderBufferOptions,
+  ) {
     super(renderer, {
       ...options,
       format: options.format || renderer.gl.DEPTH_COMPONENT16,
@@ -69,6 +72,7 @@ export default class RenderBuffer extends Resource<RenderBufferOptions> {
       this.width,
       this.height,
     );
+    this.unbind();
   }
 
   /**
@@ -106,8 +110,10 @@ export default class RenderBuffer extends Resource<RenderBufferOptions> {
    * 销毁此渲染对象
    */
   destroy() {
-    this.unbind();
-    this.deleteHandle();
+    if (this.handle) {
+      this.unbind();
+    }
+    this.delete();
   }
 
   /**
@@ -121,6 +127,8 @@ export default class RenderBuffer extends Resource<RenderBufferOptions> {
    * 移除 `RBO`
    */
   deleteHandle() {
-    this.handle && this.gl.deleteRenderbuffer(this.handle);
+    if (this.handle) {
+      this.gl.deleteRenderbuffer(this.handle);
+    }
   }
 }

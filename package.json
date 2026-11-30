@@ -1,6 +1,6 @@
 {
   "name": "@sakitam-gis/vis-engine",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "A sample gl render engine toolkit.",
   "private": false,
   "license": "BSD 3-Clause",
@@ -154,5 +154,13 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ],
+    "ignoredBuiltDependencies": [
+      "canvas"
+    ]
   }
 }

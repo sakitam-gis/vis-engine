@@ -44,6 +44,8 @@ function addLineNumbers(string: string) {
   return lines.join('\n');
 }
 
+const INCLUDE_PATTERN = /^[\t ]*#include +<([\w.]+)>/gm;
+
 export class Shader extends Resource<ResourceOptions> {
   #shaderType: ShaderType;
 
@@ -53,41 +55,66 @@ export class Shader extends Resource<ResourceOptions> {
 
   public sourceCode: string;
 
-  constructor(renderer: Renderer, sourceCode, type, includes = {}) {
+  constructor(
+    renderer: Renderer,
+    sourceCode: string,
+    type: string,
+    includes: { [key: string]: string } = {},
+    deferValidation = false,
+  ) {
     const shaderType = getShaderType(renderer.gl, type);
     super(renderer, {
-      name: getShaderName(sourceCode) || genShaderName(getTypeName(renderer, shaderType)),
+      name: getShaderName(sourceCode) || genShaderName(getTypeName(renderer.gl, shaderType)),
     });
     console.assert(typeof sourceCode === 'string', ERR_SOURCE);
-    this.#includes = includes;
+    this.#includes = includes || {};
     this.#shaderType = shaderType;
-    this.sourceCode = this.injectShaderModule(sourceCode, includes || {}).replace(
+    this.sourceCode = sourceCode;
+    this.createShader(sourceCode, deferValidation);
+  }
+
+  injectShaderModule(
+    shader: string,
+    modules: { [key: string]: string } = {},
+    stack: string[] = [],
+  ): string {
+    return shader.replace(INCLUDE_PATTERN, (_substring, name: string) => {
+      const module = modules[name];
+      if (module === undefined) {
+        throw new Error(`Cannot resolve #include <${name}>`);
+      }
+      if (stack.includes(name)) {
+        throw new Error(`Circular #include detected: ${[...stack, name].join(' -> ')}`);
+      }
+      return this.injectShaderModule(module, modules, [...stack, name]);
+    });
+  }
+
+  createShader(source = this.source, deferValidation = false) {
+    if (!this.handle) {
+      throw new Error(`${this.toString()}: Cannot compile a disposed shader`);
+    }
+    const expanded = this.injectShaderModule(source, this.#includes || {}).replace(
       /\n\n+/gm,
       '\n\n',
     );
-    this.createShader(this.sourceCode);
-  }
-
-  injectShaderModule(shader, modules = {}) {
-    const regExp = /^[\t ]*#glsl_include +<([\w.]+)>/gm;
-    const replacement = (substring, r) => {
-      let module = modules[r];
-      if (module === undefined) throw new Error('Cannot resolve #include <'.concat(r, '>'));
-      module = module.replace(/#include </g, '#glsl_include <');
-      return this.injectShaderModule(module, modules);
-    };
-    return shader.replace(regExp, replacement);
-  }
-
-  createShader(source = this.source) {
-    let s = source.replace(/#include </g, '#glsl_include <');
-    s = this.injectShaderModule(s, this.#includes || {}).replace(/\n\n+/gm, '\n\n');
-    this.gl.shaderSource(this.handle, s);
+    this.sourceCode = expanded;
+    this.gl.shaderSource(this.handle, expanded);
     this.gl.compileShader(this.handle);
+    if (!deferValidation) {
+      this.validate();
+    }
+  }
+
+  /**
+   * 校验着色器编译状态（支持延迟校验以便 VS/FS 并行编译后再统一检查）
+   */
+  validate() {
+    if (!this.handle) return;
     if (!this.gl.getShaderParameter(this.handle, this.gl.COMPILE_STATUS)) {
-      const log = this.gl.getShaderInfoLog(this.handle) || '';
-      this.gl.deleteShader(this.handle);
-      throw new Error(`${this.toString()}\n${log}\n${addLineNumbers(s)}`);
+      const log = this.gl.getShaderInfoLog(this.handle) || '(no driver log)';
+      this.destroy();
+      throw new Error(`${this.toString()}\n${log}\n${addLineNumbers(this.sourceCode)}`);
     }
   }
 
@@ -103,19 +130,21 @@ export class Shader extends Resource<ResourceOptions> {
     return this.gl.getShaderSource(this.handle);
   }
 
-  setSource(source) {
+  setSource(source: string) {
     const name = getShaderName(source);
     if (name) {
       this.name = genShaderName(name);
     }
-    this.createShader(source);
+    this.createShader(source, false);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   removeStats() {}
 
   deleteHandle() {
-    this.gl.deleteShader(this.handle);
+    if (this.handle) {
+      this.gl.deleteShader(this.handle);
+    }
   }
 
   toString(): string {
@@ -127,8 +156,13 @@ export class Shader extends Resource<ResourceOptions> {
  * 顶点着色器
  */
 export class VertexShader extends Shader {
-  constructor(renderer: Renderer, sourceCode: string, includes) {
-    super(renderer, sourceCode, 'vertex', includes);
+  constructor(
+    renderer: Renderer,
+    sourceCode: string,
+    includes: { [key: string]: string } = {},
+    deferValidation = false,
+  ) {
+    super(renderer, sourceCode, 'vertex', includes, deferValidation);
   }
 
   createHandle() {
@@ -140,8 +174,13 @@ export class VertexShader extends Shader {
  * 片段着色器
  */
 export class FragmentShader extends Shader {
-  constructor(renderer: Renderer, sourceCode: string, includes) {
-    super(renderer, sourceCode, 'fragment', includes);
+  constructor(
+    renderer: Renderer,
+    sourceCode: string,
+    includes: { [key: string]: string } = {},
+    deferValidation = false,
+  ) {
+    super(renderer, sourceCode, 'fragment', includes, deferValidation);
   }
 
   createHandle() {

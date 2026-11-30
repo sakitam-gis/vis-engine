@@ -1,7 +1,19 @@
 import { DataType } from '../core/BufferAttribute';
 
-export function parseShader(shader, defines: string[] = [], includes = []) {
-  return shader.replace(/#defines/, defines.join('\n')).replace(/#includes/, includes.join('\n'));
+export function parseShader(shader: string, defines: string[] = [], includes: string[] = []) {
+  let result = shader;
+  const definesStr = defines.join('\n');
+  if (/#defines/.test(result)) {
+    result = result.replace(/#defines/, definesStr);
+  } else if (definesStr.length > 0) {
+    const versionMatch = result.match(/^(\s*#version\s+[^\r\n]*)/);
+    if (versionMatch) {
+      result = result.replace(versionMatch[1], `${versionMatch[1]}\n${definesStr}`);
+    } else {
+      result = `${definesStr}\n${result}`;
+    }
+  }
+  return result.replace(/#includes/, includes.join('\n'));
 }
 
 export function defineShader(shader, defines = {}) {

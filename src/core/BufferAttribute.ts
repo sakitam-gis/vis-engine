@@ -193,6 +193,11 @@ export default class BufferAttribute {
    */
   public buffer: WithNull<WebGLBuffer>;
 
+  /**
+   * 被 Geometry 共享引用的计数（归零时才释放底层 WebGLBuffer）
+   */
+  public refCount = 0;
+
   constructor(renderer: Renderer, attribute: Attribute) {
     const attr = Object.assign(
       {},

@@ -74,6 +74,8 @@ export interface MeshDrawOptions {
   target: RenderTarget;
 }
 
+const tempResolution = new Vector2();
+
 /**
  * 网格渲染对象
  *
@@ -120,11 +122,15 @@ export default class Mesh extends Object3D {
    */
   constructor(renderer, options: MeshOptions = {} as MeshOptions) {
     super();
-    const opts = Object.assign({}, {
-      mode: renderer.gl.TRIANGLES,
-      frustumCulled: true,
-      renderOrder: 0,
-    }, options);
+    const opts = Object.assign(
+      {},
+      {
+        mode: renderer.gl.TRIANGLES,
+        frustumCulled: true,
+        renderOrder: 0,
+      },
+      options,
+    );
     this.renderer = renderer;
     this.gl = this.renderer.gl;
     this.modelViewMatrix = new Matrix4();
@@ -205,7 +211,7 @@ export default class Mesh extends Object3D {
     }
 
     Object.assign(uniforms, {
-      resolution: new Vector2(
+      resolution: tempResolution.set(
         this.renderer.state?.viewport?.width || 1,
         this.renderer.state?.viewport?.height || 1,
       ),
@@ -220,9 +226,12 @@ export default class Mesh extends Object3D {
       this.program.uniforms[key].value = uniforms[key];
     });
     if (target) target.bind();
-    this.program.use();
-    this.geometry.draw(this.program, this.mode);
-    if (target) target.unbind();
+    try {
+      if (this.program.use() === false) return false;
+      return this.geometry.draw(this.program, this.mode);
+    } finally {
+      if (target) target.unbind();
+    }
   }
 
   /**
@@ -231,6 +240,7 @@ export default class Mesh extends Object3D {
    * @param force 是否强制更新
    */
   updateWireframeGeometry(wireframe, force = false) {
+    if (!wireframe) return;
     if (this.#geometry && (force || !this.#wireframeGeometry)) {
       if (this.#wireframeGeometry) {
         this.#wireframeGeometry.destroy();
@@ -240,12 +250,19 @@ export default class Mesh extends Object3D {
 
       const positionArray = attributes.get('position')?.data as DataType;
       const indexAttribute = this.#geometry.index?.data;
-      const numIndices = indexAttribute ? indexAttribute.length : Math.floor(positionArray.length / 3);
+      const numIndices = indexAttribute
+        ? indexAttribute.length
+        : Math.floor(positionArray.length / 3);
       const index = [];
 
       if (this.#geometry.index) {
         if (indexAttribute) {
-          getWireframeIndex(positionArray, index, numIndices, indexAttribute as (Uint32Array | Uint16Array));
+          getWireframeIndex(
+            positionArray,
+            index,
+            numIndices,
+            indexAttribute as Uint32Array | Uint16Array,
+          );
         }
       } else {
         getWireframeIndex(positionArray, index, numIndices);
@@ -265,22 +282,26 @@ export default class Mesh extends Object3D {
   /**
    * 更新几何体信息，如果开启了 `wireframe` 还需要更新 `WireframeGeometry`
    * @param geometry 几何体
-   * @param destroy 是否销毁上一个几何体
+   * @param destroy 是否销毁上一个几何体，默认 `false`（共享几何体场景下不误删）
    */
-  updateGeometry(geometry, destroy = true) {
+  updateGeometry(geometry, destroy = false) {
+    if (this.#geometry === geometry) return;
     if (destroy && this.#geometry) {
       this.#geometry.destroy();
     }
     this.#geometry = geometry;
-    this.updateWireframeGeometry(this.#wireframe, true);
+    if (this.#wireframe) {
+      this.updateWireframeGeometry(this.#wireframe, true);
+    }
   }
 
   /**
    * 更新 `Program` 对象
    * @param program
-   * @param destroy 是否销毁上一个 program
+   * @param destroy 是否销毁上一个 program，默认 `false`（共享程序缓存场景下不误删）
    */
-  updateProgram(program, destroy = true) {
+  updateProgram(program, destroy = false) {
+    if (this.#program === program) return;
     if (destroy && this.#program) {
       this.#program.destroy();
     }

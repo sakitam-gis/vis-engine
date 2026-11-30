@@ -9,10 +9,10 @@ import Vector4 from '../math/Vector4';
 
 const tempVec3 = new Vector3();
 
-type AttributesOmitKeys = 'id' | 'buffer';
+type AttributesOmitKeys = 'id' | 'buffer' | 'refCount';
 
 export interface Attributes {
-  [key: string]: Attribute;
+  [key: string]: Attribute | BufferAttribute;
 }
 
 /**
@@ -75,7 +75,7 @@ export default class Geometry extends Base {
 
     this.#id = uid('geometry');
     this.drawMode = this.gl.TRIANGLES;
-    renderer.bindVertexArray(null);
+    renderer.bindVertexArray?.(null);
     renderer.state.setActiveGeometry(null);
     // eslint-disable-next-line guard-for-in
     for (const name in attributes) {
@@ -121,10 +121,10 @@ export default class Geometry extends Base {
     const iterator = this.#attributes.entries();
     for (let i = 0; i < this.#attributes.size; i++) {
       const entry = iterator.next().value;
-      attributes[entry[0]] = omit<Attribute & { id: string }, AttributesOmitKeys>(entry[1], [
-        'id',
-        'buffer',
-      ]);
+      attributes[entry[0]] = omit<Attribute & { id: string; refCount: number }, AttributesOmitKeys>(
+        entry[1],
+        ['id', 'buffer', 'refCount'],
+      );
     }
 
     return attributes;
@@ -152,6 +152,35 @@ export default class Geometry extends Base {
     this.#bounds = bounds;
   }
 
+  #invalidateVAOs() {
+    if (this.#VAOs.size === 0) return;
+    this.#VAOs.forEach((vao) => {
+      if (vao) {
+        this.renderer.deleteVertexArray?.(vao);
+      }
+    });
+    this.#VAOs.clear();
+    if (
+      typeof this.rendererState.activeGeometryId === 'string' &&
+      this.rendererState.activeGeometryId.startsWith(`${this.id}_`)
+    ) {
+      this.renderer.bindVertexArray?.(null);
+      this.rendererState.activeGeometryId = -1;
+    }
+  }
+
+  #releaseAttribute(attr: BufferAttribute) {
+    if (!attr) return;
+    attr.refCount = Math.max(0, (attr.refCount || 0) - 1);
+    if (attr.refCount === 0 && attr.buffer) {
+      if (this.rendererState.boundBuffer === attr.buffer) {
+        this.rendererState.boundBuffer = null;
+      }
+      this.gl.deleteBuffer(attr.buffer);
+      attr.buffer = null;
+    }
+  }
+
   /**
    * 添加对应的属性信息（顶点数据）
    * @param name
@@ -161,7 +190,14 @@ export default class Geometry extends Base {
     if (!attribute.target) {
       attribute.target = name === 'index' ? this.gl.ELEMENT_ARRAY_BUFFER : this.gl.ARRAY_BUFFER;
     }
-    attribute.needsUpdate = false;
+    const prev = this.attributes.get(name);
+    if (prev && prev !== attribute) {
+      this.#releaseAttribute(prev);
+      this.#invalidateVAOs();
+    }
+    if (prev !== attribute) {
+      attribute.refCount = (attribute.refCount || 0) + 1;
+    }
     this.attributes.set(name, attribute);
     if (!attribute.buffer) {
       attribute.buffer = this.gl.createBuffer();
@@ -214,9 +250,14 @@ export default class Geometry extends Base {
     if (createBuffer) {
       attribute.buffer = this.gl.createBuffer();
     }
-    if (this.rendererState.boundBuffer !== attribute.buffer) {
+    if (
+      attribute.target === this.gl.ELEMENT_ARRAY_BUFFER ||
+      this.rendererState.boundBuffer !== attribute.buffer
+    ) {
       this.gl.bindBuffer(attribute.target, attribute.buffer);
-      this.rendererState.boundBuffer = attribute.buffer;
+      if (attribute.target !== this.gl.ELEMENT_ARRAY_BUFFER) {
+        this.rendererState.boundBuffer = attribute.buffer;
+      }
     }
 
     // if (createBuffer) {
@@ -233,7 +274,12 @@ export default class Geometry extends Base {
    * @param attribute
    */
   removeAttribute(attribute) {
-    this.attributes.delete(attribute);
+    const existing = this.attributes.get(attribute);
+    if (existing) {
+      this.attributes.delete(attribute);
+      this.#releaseAttribute(existing);
+      this.#invalidateVAOs();
+    }
   }
 
   /**
@@ -348,11 +394,18 @@ export default class Geometry extends Base {
    * @param program
    */
   createVAO(program: Program) {
+    if (
+      typeof this.renderer.createVertexArray !== 'function' ||
+      typeof this.renderer.bindVertexArray !== 'function'
+    ) {
+      return null;
+    }
     const { attributeOrder } = program;
     const vao = this.renderer.createVertexArray();
     this.renderer.bindVertexArray(vao);
     this.#VAOs.set(attributeOrder, vao);
     this.bindAttributes(program);
+    return vao;
   }
 
   /**
@@ -362,8 +415,9 @@ export default class Geometry extends Base {
    */
   bindAttributes(program: Program) {
     program.attributeLocations.forEach((location, { name, type }) => {
+      if (location < 0) return;
       const attributes = this.attributes.get(name);
-      if (!attributes) return;
+      if (!attributes || !attributes.buffer) return;
       this.gl.bindBuffer(attributes.target, attributes.buffer);
       this.rendererState.boundBuffer = attributes.buffer;
       let numLoc = 1;
@@ -371,9 +425,11 @@ export default class Geometry extends Base {
       if (type === this.gl.FLOAT_MAT3) numLoc = 3;
       if (type === this.gl.FLOAT_MAT4) numLoc = 4;
 
+      const bytesPerElement = attributes.data?.BYTES_PER_ELEMENT ?? 4;
       const size = attributes.size / numLoc;
-      const stride = numLoc === 1 ? 0 : numLoc * numLoc * numLoc;
-      const offset = numLoc === 1 ? 0 : numLoc * numLoc;
+      const effectiveStride =
+        attributes.stride || (numLoc === 1 ? 0 : attributes.size * bytesPerElement);
+      const colByteSize = size * bytesPerElement;
 
       for (let i = 0; i < numLoc; i++) {
         const attribIndex = location + i;
@@ -382,15 +438,17 @@ export default class Geometry extends Base {
           size,
           attributes.type,
           attributes.normalized,
-          attributes.stride + stride,
-          attributes.offset + offset,
+          effectiveStride,
+          attributes.offset + i * colByteSize,
         );
         this.gl.enableVertexAttribArray(attribIndex);
-        this.renderer.vertexAttribDivisor(attribIndex, attributes.divisor);
+        if (typeof this.renderer.vertexAttribDivisor === 'function') {
+          this.renderer.vertexAttribDivisor(attribIndex, attributes.divisor);
+        }
       }
     });
     const index = this.attributes.get('index');
-    if (index) {
+    if (index && index.buffer) {
       this.gl.bindBuffer(this.gl.ELEMENT_ARRAY_BUFFER, index.buffer);
     }
   }
@@ -455,28 +513,54 @@ export default class Geometry extends Base {
    * @param program Program 对象
    * @param drawMode 绘制模式
    */
-  draw(program, drawMode = this.drawMode) {
+  draw(program, drawMode = this.drawMode): boolean {
+    if (!program || this.#attributes.size === 0) return false;
     const { start, count } = this.drawRange;
-    const activeGeometryId = `${this.id}_${program.attributeOrder}`;
-    if (this.rendererState.activeGeometryId !== activeGeometryId) {
-      const vao = this.#VAOs.get(program.attributeOrder);
-      if (!vao) {
-        this.createVAO(program);
+    const hasVaoSupport =
+      typeof this.renderer.createVertexArray === 'function' &&
+      typeof this.renderer.bindVertexArray === 'function';
+
+    if (hasVaoSupport) {
+      const activeGeometryId = `${this.id}_${program.attributeOrder}`;
+      if (this.rendererState.activeGeometryId !== activeGeometryId) {
+        let vao = this.#VAOs.get(program.attributeOrder);
+        if (!vao) {
+          vao = this.createVAO(program);
+        }
+        if (vao) {
+          this.renderer.bindVertexArray(vao);
+          this.rendererState.activeGeometryId = activeGeometryId;
+        } else {
+          this.bindAttributes(program);
+        }
       }
-      this.renderer.bindVertexArray(this.#VAOs.get(program.attributeOrder));
-      this.rendererState.activeGeometryId = activeGeometryId;
+    } else {
+      this.bindAttributes(program);
     }
 
-    program.attributeLocations.forEach((location, { name }) => {
+    program.attributeLocations.forEach((_location, { name }) => {
       const attribute = this.getAttribute(name);
       if (attribute && attribute.needsUpdate) {
         this.updateAttribute(attribute);
       }
     });
+    if (this.index && this.index.needsUpdate) {
+      this.updateAttribute(this.index);
+    }
+
+    const bytesPerIndex = this.index
+      ? this.index.data?.BYTES_PER_ELEMENT ??
+        (this.index.type === this.gl.UNSIGNED_INT
+          ? 4
+          : this.index.type === this.gl.UNSIGNED_BYTE
+          ? 1
+          : 2)
+      : 2;
 
     if (this.isInstanced) {
       if (this.index) {
-        const offset = this.index.offset + 2 * start;
+        if (typeof this.renderer.drawElementsInstanced !== 'function') return false;
+        const offset = this.index.offset + bytesPerIndex * start;
         this.renderer.drawElementsInstanced(
           drawMode,
           count,
@@ -485,41 +569,47 @@ export default class Geometry extends Base {
           this.instancedCount,
         );
       } else {
+        if (typeof this.renderer.drawArraysInstanced !== 'function') return false;
         this.renderer.drawArraysInstanced(drawMode, start, count, this.instancedCount);
       }
     } else if (this.index) {
-      const offset = this.index.offset + 2 * start;
+      const offset = this.index.offset + bytesPerIndex * start;
       this.gl.drawElements(drawMode, count, this.index.type, offset);
     } else {
       this.gl.drawArrays(drawMode, start, count);
     }
+    return true;
   }
 
   /**
    * 将传入的几何体对象的属性值拷贝到此对象
    * @param source 源几何体对象
+   * @param shareBuffers 是否共享底层 `BufferAttribute` 与 WebGLBuffer（默认 `false` 创建独立缓冲区，传 `true` 时按引用计数共享）
    */
-  copy(source: Geometry) {
-    const attributes = source.attributesData;
-    for (const name in attributes) {
-      const attribute = attributes[name];
-      if (attribute instanceof BufferAttribute) {
+  copy(source: Geometry, shareBuffers = false) {
+    source.attributes.forEach((attribute, name) => {
+      if (shareBuffers) {
         if (name === 'index') {
           this.setIndex(attribute);
         } else {
           this.addAttribute(name, attribute);
         }
       } else {
-        if (attribute.data) {
-          const n = new BufferAttribute(this.renderer, attribute);
-          if (name === 'index') {
-            this.setIndex(n);
-          } else {
-            this.addAttribute(name, n);
-          }
+        const cloned = new BufferAttribute(
+          this.renderer,
+          omit<Attribute & { id: string; refCount: number }, AttributesOmitKeys>(attribute as any, [
+            'id',
+            'buffer',
+            'refCount',
+          ]),
+        );
+        if (name === 'index') {
+          this.setIndex(cloned);
+        } else {
+          this.addAttribute(name, cloned);
         }
       }
-    }
+    });
 
     if (source.bounds) {
       this.bounds = {
@@ -536,23 +626,21 @@ export default class Geometry extends Base {
 
   /**
    * 克隆此几何体对象
+   * @param shareBuffers 是否共享底层 `BufferAttribute` 与 WebGLBuffer，默认 `false`
    */
-  clone() {
-    const geometry = new Geometry(this.renderer, {}).copy(this);
+  clone(shareBuffers = false) {
+    const geometry = new Geometry(this.renderer, {}).copy(this, shareBuffers);
     geometry.drawMode = this.drawMode;
     return geometry;
   }
 
   /**
-   * 销毁几何体对象
+   * 销毁几何体对象（共享 BufferAttribute 按引用计数释放）
    */
   destroy() {
-    this.#VAOs.forEach((t) => {
-      this.renderer.deleteVertexArray(t);
-    });
-    this.#VAOs.clear();
-    this.#attributes.forEach((t) => {
-      this.gl.deleteBuffer(t.buffer);
+    this.#invalidateVAOs();
+    this.#attributes.forEach((attr) => {
+      this.#releaseAttribute(attr);
     });
     this.#attributes.clear();
   }
