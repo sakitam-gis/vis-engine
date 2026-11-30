@@ -46,6 +46,8 @@ jobs:
           # https://docs.github.com/en/actions/security-guides/automatic-token-authentication
           git-branch: master
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: ./coverage/lcov.info
+          format: lcov
           flag-name: ${{ matrix.os }}-node-${{ matrix.node-version }}
           parallel: true
 
