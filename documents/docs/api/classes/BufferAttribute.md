@@ -27,7 +27,7 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/BufferAttribute.ts:196](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/BufferAttribute.ts#L196)
+[src/core/BufferAttribute.ts:201](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/BufferAttribute.ts#L201)
 
 ## Properties
 
@@ -197,3 +197,15 @@ WebGLBuffer
 #### Defined in
 
 [src/core/BufferAttribute.ts:194](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/BufferAttribute.ts#L194)
+
+___
+
+### refCount
+
+• **refCount**: `number` = `0`
+
+被 Geometry 共享引用的计数（归零时才释放底层 WebGLBuffer）
+
+#### Defined in
+
+[src/core/BufferAttribute.ts:199](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/BufferAttribute.ts#L199)

@@ -23,7 +23,7 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/Program.ts:84](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L84)
+[src/core/Program.ts:136](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L136)
 
 ___
 
@@ -36,7 +36,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:90](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L90)
+[src/core/Program.ts:142](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L142)
 
 ___
 
@@ -48,7 +48,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:95](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L95)
+[src/core/Program.ts:147](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L147)
 
 ___
 
@@ -60,7 +60,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:100](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L100)
+[src/core/Program.ts:152](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L152)
 
 ___
 
@@ -81,7 +81,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:114](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L114)
+[src/core/Program.ts:166](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L166)
 
 ___
 
@@ -93,7 +93,7 @@ blend 类型
 
 #### Defined in
 
-[src/core/Program.ts:119](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L119)
+[src/core/Program.ts:171](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L171)
 
 ___
 
@@ -115,7 +115,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:125](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L125)
+[src/core/Program.ts:177](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L177)
 
 ___
 
@@ -135,4 +135,4 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:136](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L136)
+[src/core/Program.ts:188](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L188)

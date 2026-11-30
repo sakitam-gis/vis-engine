@@ -16,7 +16,7 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/Renderer.ts:79](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L79)
+[src/core/Renderer.ts:80](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L80)
 
 ___
 
@@ -28,7 +28,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:84](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L84)
+[src/core/Renderer.ts:85](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L85)
 
 ___
 
@@ -40,7 +40,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:89](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L89)
+[src/core/Renderer.ts:90](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L90)
 
 ___
 
@@ -52,7 +52,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:94](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L94)
+[src/core/Renderer.ts:95](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L95)
 
 ___
 
@@ -64,7 +64,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:99](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L99)
+[src/core/Renderer.ts:100](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L100)
 
 ___
 
@@ -76,7 +76,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:104](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L104)
+[src/core/Renderer.ts:105](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L105)
 
 ___
 
@@ -88,7 +88,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:109](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L109)
+[src/core/Renderer.ts:110](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L110)
 
 ___
 
@@ -100,7 +100,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:114](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L114)
+[src/core/Renderer.ts:115](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L115)
 
 ___
 
@@ -112,7 +112,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:119](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L119)
+[src/core/Renderer.ts:120](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L120)
 
 ___
 
@@ -124,7 +124,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:124](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L124)
+[src/core/Renderer.ts:125](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L125)
 
 ___
 
@@ -136,7 +136,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:128](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L128)
+[src/core/Renderer.ts:129](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L129)
 
 ___
 
@@ -148,4 +148,4 @@ WebGL 上下文支持的扩展列表。默认 []
 
 #### Defined in
 
-[src/core/Renderer.ts:133](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L133)
+[src/core/Renderer.ts:134](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L134)

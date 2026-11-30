@@ -239,7 +239,7 @@ Resource.handle
 
 #### Defined in
 
-[src/core/RenderBuffer.ts:79](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L79)
+[src/core/RenderBuffer.ts:83](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L83)
 
 ___
 
@@ -259,7 +259,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderBuffer.ts:91](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L91)
+[src/core/RenderBuffer.ts:95](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L95)
 
 ___
 
@@ -279,7 +279,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderBuffer.ts:98](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L98)
+[src/core/RenderBuffer.ts:102](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L102)
 
 ___
 
@@ -297,7 +297,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderBuffer.ts:103](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L103)
+[src/core/RenderBuffer.ts:107](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L107)
 
 ___
 
@@ -317,7 +317,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderBuffer.ts:108](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L108)
+[src/core/RenderBuffer.ts:112](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L112)
 
 ___
 
@@ -337,7 +337,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderBuffer.ts:116](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L116)
+[src/core/RenderBuffer.ts:122](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L122)
 
 ___
 
@@ -357,7 +357,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderBuffer.ts:123](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L123)
+[src/core/RenderBuffer.ts:129](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderBuffer.ts#L129)
 
 ___
 

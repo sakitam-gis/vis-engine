@@ -24,4 +24,4 @@ Extracts GLSLIFY style naming of shaders: `#define SHADER_NAME ...`
 
 #### Defined in
 
-[src/utils/shader.ts:12](https://github.com/sakitam-gis/vis-engine/blob/master/src/utils/shader.ts#L12)
+[src/utils/shader.ts:24](https://github.com/sakitam-gis/vis-engine/blob/master/src/utils/shader.ts#L24)

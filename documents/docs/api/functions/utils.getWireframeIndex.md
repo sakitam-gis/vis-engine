@@ -26,4 +26,4 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/utils/shader.ts:25](https://github.com/sakitam-gis/vis-engine/blob/master/src/utils/shader.ts#L25)
+[src/utils/shader.ts:37](https://github.com/sakitam-gis/vis-engine/blob/master/src/utils/shader.ts#L37)

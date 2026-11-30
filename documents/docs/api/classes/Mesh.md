@@ -45,7 +45,7 @@ points.position.set(-1, 1, 0);
 
 #### Defined in
 
-[src/objects/Mesh.ts:121](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L121)
+[src/objects/Mesh.ts:123](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L123)
 
 ## Properties
 
@@ -55,7 +55,7 @@ points.position.set(-1, 1, 0);
 
 #### Defined in
 
-[src/objects/Mesh.ts:89](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L89)
+[src/objects/Mesh.ts:91](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L91)
 
 ___
 
@@ -65,7 +65,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:91](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L91)
+[src/objects/Mesh.ts:93](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L93)
 
 ___
 
@@ -75,7 +75,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:93](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L93)
+[src/objects/Mesh.ts:95](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L95)
 
 ___
 
@@ -85,7 +85,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:95](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L95)
+[src/objects/Mesh.ts:97](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L97)
 
 ___
 
@@ -95,7 +95,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:97](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L97)
+[src/objects/Mesh.ts:99](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L99)
 
 ___
 
@@ -105,7 +105,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:99](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L99)
+[src/objects/Mesh.ts:101](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L101)
 
 ___
 
@@ -115,7 +115,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:101](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L101)
+[src/objects/Mesh.ts:103](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L103)
 
 ___
 
@@ -125,7 +125,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:103](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L103)
+[src/objects/Mesh.ts:105](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L105)
 
 ___
 
@@ -333,7 +333,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:151](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L151)
+[src/objects/Mesh.ts:157](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L157)
 
 ___
 
@@ -349,7 +349,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:158](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L158)
+[src/objects/Mesh.ts:164](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L164)
 
 ___
 
@@ -365,7 +365,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:165](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L165)
+[src/objects/Mesh.ts:171](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L171)
 
 ___
 
@@ -381,7 +381,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:184](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L184)
+[src/objects/Mesh.ts:190](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L190)
 
 • `set` **wireframe**(`wireframe`): `void`
 
@@ -399,13 +399,13 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:173](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L173)
+[src/objects/Mesh.ts:179](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L179)
 
 ## Methods
 
 ### draw
 
-▸ **draw**(`options?`): `void`
+▸ **draw**(`options?`): `boolean`
 
 执行`Mesh` 的渲染，一般由`Renderer` 渲染器进行调度。
 
@@ -417,11 +417,11 @@ ___
 
 #### Returns
 
-`void`
+`boolean`
 
 #### Defined in
 
-[src/objects/Mesh.ts:192](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L192)
+[src/objects/Mesh.ts:198](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L198)
 
 ___
 
@@ -444,7 +444,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:233](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L233)
+[src/objects/Mesh.ts:242](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L242)
 
 ___
 
@@ -459,7 +459,7 @@ ___
 | Name | Type | Default value | Description |
 | :------ | :------ | :------ | :------ |
 | `geometry` | `any` | `undefined` | 几何体 |
-| `destroy` | `boolean` | `true` | 是否销毁上一个几何体 |
+| `destroy` | `boolean` | `false` | 是否销毁上一个几何体，默认 `false`（共享几何体场景下不误删） |
 
 #### Returns
 
@@ -467,7 +467,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:270](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L270)
+[src/objects/Mesh.ts:287](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L287)
 
 ___
 
@@ -482,7 +482,7 @@ ___
 | Name | Type | Default value | Description |
 | :------ | :------ | :------ | :------ |
 | `program` | `any` | `undefined` |  |
-| `destroy` | `boolean` | `true` | 是否销毁上一个 program |
+| `destroy` | `boolean` | `false` | 是否销毁上一个 program，默认 `false`（共享程序缓存场景下不误删） |
 
 #### Returns
 
@@ -490,7 +490,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:283](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L283)
+[src/objects/Mesh.ts:303](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L303)
 
 ___
 
@@ -506,7 +506,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:293](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L293)
+[src/objects/Mesh.ts:314](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L314)
 
 ___
 
@@ -526,7 +526,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:301](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L301)
+[src/objects/Mesh.ts:322](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L322)
 
 ___
 
@@ -553,7 +553,7 @@ ___
 
 #### Defined in
 
-[src/objects/Mesh.ts:316](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L316)
+[src/objects/Mesh.ts:337](https://github.com/sakitam-gis/vis-engine/blob/master/src/objects/Mesh.ts#L337)
 
 ___
 

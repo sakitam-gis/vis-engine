@@ -1,0 +1,12 @@
+diff --git a/dist/lib/utils/fs.js b/dist/lib/utils/fs.js
+--- a/dist/lib/utils/fs.js
++++ b/dist/lib/utils/fs.js
+@@ -205,7 +205,7 @@
+     };
+     const handleDirectory = (path) => {
+         const childPath = [...dir, path];
+-        if (mini.set.some((row) => mini.matchOne(childPath, row, /* partial */ true))) {
++        if (typeof mini.matchOne === "function" ? mini.set.some((row) => mini.matchOne(childPath, row, /* partial */ true)) : mini.match(childPath.join("/"), /* partial */ true)) {
+             dirs.push(childPath);
+         }
+     };

@@ -1,6 +1,6 @@
-import { UserConfig } from 'vitest';
+import { defineConfig } from 'vitest/config';
 
-const config: { test: UserConfig } = {
+export default defineConfig({
   test: {
     testTimeout: 50000,
     coverage: {
@@ -8,6 +8,4 @@ const config: { test: UserConfig } = {
     },
     environment: 'jsdom',
   },
-}
-
-export default config;
+});

@@ -33,6 +33,8 @@ custom_edit_url: null
 - [uid](../functions/utils.uid.md)
 - [omit](../functions/utils.omit.md)
 - [pick](../functions/utils.pick.md)
+- [requestAnimationFrame](../functions/utils.requestAnimationFrame.md)
+- [cancelAnimationFrame](../functions/utils.cancelAnimationFrame.md)
 - [degToRad](../functions/utils.degToRad.md)
 - [radToDeg](../functions/utils.radToDeg.md)
 - [clamp](../functions/utils.clamp.md)

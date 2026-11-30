@@ -10,4 +10,4 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/RenderTarget.ts:9](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L9)
+[src/core/RenderTarget.ts:10](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L10)

@@ -304,7 +304,7 @@ Geometry.bounds
 
 #### Defined in
 
-[src/core/Geometry.ts:160](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L160)
+[src/core/Geometry.ts:189](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L189)
 
 ___
 
@@ -330,7 +330,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:191](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L191)
+[src/core/Geometry.ts:227](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L227)
 
 ___
 
@@ -357,7 +357,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:200](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L200)
+[src/core/Geometry.ts:236](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L236)
 
 ___
 
@@ -383,7 +383,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:212](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L212)
+[src/core/Geometry.ts:248](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L248)
 
 ___
 
@@ -409,7 +409,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:235](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L235)
+[src/core/Geometry.ts:276](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L276)
 
 ___
 
@@ -435,7 +435,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:243](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L243)
+[src/core/Geometry.ts:289](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L289)
 
 ___
 
@@ -461,7 +461,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:262](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L262)
+[src/core/Geometry.ts:308](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L308)
 
 ___
 
@@ -487,7 +487,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:282](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L282)
+[src/core/Geometry.ts:328](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L328)
 
 ___
 
@@ -513,7 +513,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:296](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L296)
+[src/core/Geometry.ts:342](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L342)
 
 ___
 
@@ -539,7 +539,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:310](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L310)
+[src/core/Geometry.ts:356](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L356)
 
 ___
 
@@ -566,7 +566,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:333](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L333)
+[src/core/Geometry.ts:379](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L379)
 
 ___
 
@@ -592,13 +592,13 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:342](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L342)
+[src/core/Geometry.ts:388](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L388)
 
 ___
 
 ### createVAO
 
-▸ **createVAO**(`program`): `void`
+▸ **createVAO**(`program`): ``null`` \| `WebGLVertexArrayObject`
 
 创建 Vao
 
@@ -610,7 +610,7 @@ ___
 
 #### Returns
 
-`void`
+``null`` \| `WebGLVertexArrayObject`
 
 #### Inherited from
 
@@ -618,7 +618,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:350](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L350)
+[src/core/Geometry.ts:396](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L396)
 
 ___
 
@@ -645,7 +645,7 @@ https://devdocs.io/dom/webgl2renderingcontext/vertexattribipointer
 
 #### Defined in
 
-[src/core/Geometry.ts:363](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L363)
+[src/core/Geometry.ts:416](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L416)
 
 ___
 
@@ -671,7 +671,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:402](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L402)
+[src/core/Geometry.ts:460](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L460)
 
 ___
 
@@ -697,13 +697,13 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:437](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L437)
+[src/core/Geometry.ts:495](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L495)
 
 ___
 
 ### draw
 
-▸ **draw**(`program`, `drawMode?`): `void`
+▸ **draw**(`program`, `drawMode?`): `boolean`
 
 执行绘制
 
@@ -716,7 +716,7 @@ ___
 
 #### Returns
 
-`void`
+`boolean`
 
 #### Inherited from
 
@@ -724,21 +724,22 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:458](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L458)
+[src/core/Geometry.ts:516](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L516)
 
 ___
 
 ### copy
 
-▸ **copy**(`source`): [`Box`](Box.md)
+▸ **copy**(`source`, `shareBuffers?`): [`Box`](Box.md)
 
 将传入的几何体对象的属性值拷贝到此对象
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `source` | [`Geometry`](Geometry.md) | 源几何体对象 |
+| Name | Type | Default value | Description |
+| :------ | :------ | :------ | :------ |
+| `source` | [`Geometry`](Geometry.md) | `undefined` | 源几何体对象 |
+| `shareBuffers` | `boolean` | `false` | 是否共享底层 `BufferAttribute` 与 WebGLBuffer（默认 `false` 创建独立缓冲区，传 `true` 时按引用计数共享） |
 
 #### Returns
 
@@ -750,15 +751,21 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:502](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L502)
+[src/core/Geometry.ts:589](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L589)
 
 ___
 
 ### clone
 
-▸ **clone**(): [`Geometry`](Geometry.md)
+▸ **clone**(`shareBuffers?`): [`Geometry`](Geometry.md)
 
 克隆此几何体对象
+
+#### Parameters
+
+| Name | Type | Default value | Description |
+| :------ | :------ | :------ | :------ |
+| `shareBuffers` | `boolean` | `false` | 是否共享底层 `BufferAttribute` 与 WebGLBuffer，默认 `false` |
 
 #### Returns
 
@@ -770,7 +777,7 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:540](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L540)
+[src/core/Geometry.ts:631](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L631)
 
 ___
 
@@ -778,7 +785,7 @@ ___
 
 ▸ **destroy**(): `void`
 
-销毁几何体对象
+销毁几何体对象（共享 BufferAttribute 按引用计数释放）
 
 #### Returns
 
@@ -790,4 +797,4 @@ ___
 
 #### Defined in
 
-[src/core/Geometry.ts:549](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L549)
+[src/core/Geometry.ts:640](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Geometry.ts#L640)

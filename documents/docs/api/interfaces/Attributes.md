@@ -8,4 +8,4 @@ custom_edit_url: null
 
 ## Indexable
 
-▪ [key: `string`]: [`Attribute`](Attribute.md)
+▪ [key: `string`]: [`Attribute`](Attribute.md) \| [`BufferAttribute`](../classes/BufferAttribute.md)

@@ -27,7 +27,7 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/Renderer.ts:228](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L228)
+[src/core/Renderer.ts:231](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L231)
 
 ## Properties
 
@@ -37,7 +37,7 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/Renderer.ts:205](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L205)
+[src/core/Renderer.ts:208](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L208)
 
 ___
 
@@ -47,7 +47,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:208](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L208)
+[src/core/Renderer.ts:211](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L211)
 
 ___
 
@@ -57,7 +57,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:211](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L211)
+[src/core/Renderer.ts:214](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L214)
 
 ___
 
@@ -67,7 +67,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:214](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L214)
+[src/core/Renderer.ts:217](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L217)
 
 ___
 
@@ -77,7 +77,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:217](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L217)
+[src/core/Renderer.ts:220](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L220)
 
 ___
 
@@ -87,7 +87,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:220](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L220)
+[src/core/Renderer.ts:223](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L223)
 
 ___
 
@@ -97,7 +97,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:224](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L224)
+[src/core/Renderer.ts:227](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L227)
 
 ___
 
@@ -107,7 +107,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:226](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L226)
+[src/core/Renderer.ts:229](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L229)
 
 ## Accessors
 
@@ -123,7 +123,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:383](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L383)
+[src/core/Renderer.ts:388](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L388)
 
 ___
 
@@ -153,7 +153,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:390](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L390)
+[src/core/Renderer.ts:395](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L395)
 
 ___
 
@@ -169,7 +169,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:409](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L409)
+[src/core/Renderer.ts:414](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L414)
 
 ___
 
@@ -185,7 +185,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:416](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L416)
+[src/core/Renderer.ts:421](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L421)
 
 ___
 
@@ -201,7 +201,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:423](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L423)
+[src/core/Renderer.ts:428](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L428)
 
 ___
 
@@ -239,7 +239,39 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:430](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L430)
+[src/core/Renderer.ts:435](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L435)
+
+___
+
+### dpr
+
+• `get` **dpr**(): `number`
+
+获取当前设备像素比
+
+#### Returns
+
+`number`
+
+#### Defined in
+
+[src/core/Renderer.ts:450](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L450)
+
+___
+
+### programCache
+
+• `get` **programCache**(): [`ProgramCache`](ProgramCache.md)
+
+获取 Renderer 级共享程序缓存（惰性创建，可跨图层/Pass 复用 Program）
+
+#### Returns
+
+[`ProgramCache`](ProgramCache.md)
+
+#### Defined in
+
+[src/core/Renderer.ts:484](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L484)
 
 ___
 
@@ -247,7 +279,7 @@ ___
 
 • `get` **size**(): `Object`
 
-获取 canvas 画布大小
+获取 canvas 画布大小（画布隐藏 clientWidth/clientHeight 为 0 时回退至 width/dpr）
 
 #### Returns
 
@@ -260,7 +292,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:445](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L445)
+[src/core/Renderer.ts:494](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L494)
 
 ___
 
@@ -276,7 +308,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:455](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L455)
+[src/core/Renderer.ts:506](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L506)
 
 ___
 
@@ -292,7 +324,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:462](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L462)
+[src/core/Renderer.ts:513](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L513)
 
 ## Methods
 
@@ -314,7 +346,45 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:438](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L438)
+[src/core/Renderer.ts:443](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L443)
+
+___
+
+### setDpr
+
+▸ **setDpr**(`dpr`): `void`
+
+设置设备像素比并同步逻辑宽高
+
+#### Parameters
+
+| Name | Type |
+| :------ | :------ |
+| `dpr` | `number` |
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[src/core/Renderer.ts:457](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L457)
+
+___
+
+### updateDpr
+
+▸ **updateDpr**(): `number`
+
+按当前 window.devicePixelRatio 重新计算设备像素比
+
+#### Returns
+
+`number`
+
+#### Defined in
+
+[src/core/Renderer.ts:468](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L468)
 
 ___
 
@@ -337,7 +407,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:471](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L471)
+[src/core/Renderer.ts:522](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L522)
 
 ___
 
@@ -362,7 +432,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:486](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L486)
+[src/core/Renderer.ts:537](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L537)
 
 ___
 
@@ -386,7 +456,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:512](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L512)
+[src/core/Renderer.ts:565](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L565)
 
 ___
 
@@ -408,7 +478,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:533](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L533)
+[src/core/Renderer.ts:586](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L586)
 
 ___
 
@@ -432,7 +502,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:583](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L583)
+[src/core/Renderer.ts:636](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L636)
 
 ___
 
@@ -458,4 +528,20 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:601](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L601)
+[src/core/Renderer.ts:654](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L654)
+
+___
+
+### invalidateState
+
+▸ **invalidateState**(): `void`
+
+仅失效内部状态缓存，不触发任何 WebGL 调用（不会破坏宿主当前绑定的 FBO）
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[src/core/Renderer.ts:665](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L665)

@@ -1,6 +1,6 @@
 ---
 id: "index"
-title: "vis-engine - v1.5.2"
+title: "vis-engine - v1.6.0"
 sidebar_label: "Exports"
 sidebar_position: 0.5
 custom_edit_url: null
@@ -24,8 +24,11 @@ custom_edit_url: null
 - [BufferAttribute](classes/BufferAttribute.md)
 - [DataTexture](classes/DataTexture.md)
 - [EventEmitter](classes/EventEmitter.md)
+- [ExternalTexture](classes/ExternalTexture.md)
+- [GLStateScope](classes/GLStateScope.md)
 - [Geometry](classes/Geometry.md)
 - [Program](classes/Program.md)
+- [ProgramCache](classes/ProgramCache.md)
 - [RenderBuffer](classes/RenderBuffer.md)
 - [RenderTarget](classes/RenderTarget.md)
 - [Renderer](classes/Renderer.md)
@@ -54,10 +57,12 @@ custom_edit_url: null
 - [CameraOptions](interfaces/CameraOptions.md)
 - [Attribute](interfaces/Attribute.md)
 - [DataTextureOptions](interfaces/DataTextureOptions.md)
+- [GLStateScopeOptions](interfaces/GLStateScopeOptions.md)
 - [Attributes](interfaces/Attributes.md)
 - [UniformData](interfaces/UniformData.md)
 - [ProgramRenderState](interfaces/ProgramRenderState.md)
 - [ProgramOptions](interfaces/ProgramOptions.md)
+- [ProgramCacheStats](interfaces/ProgramCacheStats.md)
 - [RenderBufferOptions](interfaces/RenderBufferOptions.md)
 - [RenderTargetOptions](interfaces/RenderTargetOptions.md)
 - [RendererOptions](interfaces/RendererOptions.md)
@@ -74,12 +79,19 @@ custom_edit_url: null
 - [CameraType](types/CameraType.md)
 - [Bounds](types/Bounds.md)
 - [DataType](types/DataType.md)
+- [TextureCaptureMode](types/TextureCaptureMode.md)
 - [Uniforms](types/Uniforms.md)
 - [Attachment](types/Attachment.md)
 - [ColorLike](types/ColorLike.md)
 
 ## Functions
 
+- [invalidateRendererState](functions/invalidateRendererState.md)
+- [hasActiveGLStateScope](functions/hasActiveGLStateScope.md)
+- [expandShaderIncludes](functions/expandShaderIncludes.md)
+- [upgradeVertexShaderTo300](functions/upgradeVertexShaderTo300.md)
+- [upgradeFragmentShaderTo300](functions/upgradeFragmentShaderTo300.md)
+- [computeTextureByteLength](functions/computeTextureByteLength.md)
 - [getPlaneBuffer](functions/getPlaneBuffer.md)
 
 ## References

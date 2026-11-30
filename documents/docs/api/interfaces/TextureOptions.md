@@ -205,7 +205,7 @@ ___
 
 • **generateMipmaps**: `boolean`
 
-配置是否启用 `mipmap`，默认为`true`
+配置是否启用 `mipmap`，默认为 `false`
 `generateMipmaps`会自动生成若干小尺寸的纹理，根据当前三维物体在屏幕上的大小来自动选择最合适的尺寸。
 在 `webgl2` 使用`mipmap` 不再强制要求纹理的长度和宽度必须是2的整数次幂。
 

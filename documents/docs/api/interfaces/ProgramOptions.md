@@ -29,7 +29,7 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/Program.ts:84](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L84)
+[src/core/Program.ts:136](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L136)
 
 ___
 
@@ -46,7 +46,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:90](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L90)
+[src/core/Program.ts:142](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L142)
 
 ___
 
@@ -62,7 +62,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:95](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L95)
+[src/core/Program.ts:147](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L147)
 
 ___
 
@@ -78,7 +78,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:100](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L100)
+[src/core/Program.ts:152](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L152)
 
 ___
 
@@ -103,7 +103,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:114](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L114)
+[src/core/Program.ts:166](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L166)
 
 ___
 
@@ -119,7 +119,7 @@ blend 类型
 
 #### Defined in
 
-[src/core/Program.ts:119](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L119)
+[src/core/Program.ts:171](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L171)
 
 ___
 
@@ -145,7 +145,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:125](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L125)
+[src/core/Program.ts:177](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L177)
 
 ___
 
@@ -169,7 +169,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:136](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L136)
+[src/core/Program.ts:188](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L188)
 
 ___
 
@@ -185,7 +185,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:146](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L146)
+[src/core/Program.ts:198](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L198)
 
 ___
 
@@ -197,7 +197,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:151](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L151)
+[src/core/Program.ts:203](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L203)
 
 ___
 
@@ -209,7 +209,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:156](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L156)
+[src/core/Program.ts:208](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L208)
 
 ___
 
@@ -221,7 +221,7 @@ uniform
 
 #### Defined in
 
-[src/core/Program.ts:161](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L161)
+[src/core/Program.ts:213](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L213)
 
 ___
 
@@ -233,7 +233,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:166](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L166)
+[src/core/Program.ts:218](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L218)
 
 ___
 
@@ -245,7 +245,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:171](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L171)
+[src/core/Program.ts:223](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L223)
 
 ___
 
@@ -261,7 +261,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:176](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L176)
+[src/core/Program.ts:228](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L228)
 
 ___
 

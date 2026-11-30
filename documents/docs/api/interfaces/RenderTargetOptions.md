@@ -22,7 +22,7 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/RenderTarget.ts:15](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L15)
+[src/core/RenderTarget.ts:16](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L16)
 
 ___
 
@@ -38,7 +38,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:20](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L20)
+[src/core/RenderTarget.ts:21](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L21)
 
 ___
 
@@ -50,7 +50,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:25](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L25)
+[src/core/RenderTarget.ts:26](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L26)
 
 ___
 
@@ -62,7 +62,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:30](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L30)
+[src/core/RenderTarget.ts:31](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L31)
 
 ___
 
@@ -75,7 +75,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:36](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L36)
+[src/core/RenderTarget.ts:37](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L37)
 
 ___
 
@@ -87,7 +87,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:41](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L41)
+[src/core/RenderTarget.ts:42](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L42)
 
 ___
 
@@ -99,7 +99,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:46](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L46)
+[src/core/RenderTarget.ts:47](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L47)
 
 ___
 
@@ -111,7 +111,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:51](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L51)
+[src/core/RenderTarget.ts:52](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L52)
 
 ___
 
@@ -123,7 +123,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:56](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L56)
+[src/core/RenderTarget.ts:57](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L57)
 
 ___
 

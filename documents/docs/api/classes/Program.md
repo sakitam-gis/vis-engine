@@ -172,7 +172,7 @@ function render(props) {
 
 #### Defined in
 
-[src/core/Program.ts:336](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L336)
+[src/core/Program.ts:394](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L394)
 
 ## Properties
 
@@ -196,7 +196,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:322](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L322)
+[src/core/Program.ts:374](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L374)
 
 ___
 
@@ -206,7 +206,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:324](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L324)
+[src/core/Program.ts:376](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L376)
 
 ___
 
@@ -330,7 +330,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:419](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L419)
+[src/core/Program.ts:511](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L511)
 
 ___
 
@@ -344,7 +344,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:423](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L423)
+[src/core/Program.ts:515](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L515)
 
 ___
 
@@ -360,7 +360,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:430](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L430)
+[src/core/Program.ts:522](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L522)
 
 ___
 
@@ -376,7 +376,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:437](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L437)
+[src/core/Program.ts:529](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L529)
 
 ___
 
@@ -400,15 +400,17 @@ Resource.handle
 
 ### use
 
-▸ **use**(): `void`
+▸ **use**(): `boolean`
+
+激活并上传当前 Program 的 uniforms 与渲染状态
 
 #### Returns
 
-`void`
+`boolean`
 
 #### Defined in
 
-[src/core/Program.ts:444](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L444)
+[src/core/Program.ts:536](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L536)
 
 ___
 
@@ -431,7 +433,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:503](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L503)
+[src/core/Program.ts:613](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L613)
 
 ___
 
@@ -445,7 +447,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:526](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L526)
+[src/core/Program.ts:636](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L636)
 
 ___
 
@@ -468,7 +470,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:535](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L535)
+[src/core/Program.ts:645](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L645)
 
 ___
 
@@ -488,7 +490,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:544](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L544)
+[src/core/Program.ts:654](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L654)
 
 ___
 
@@ -508,7 +510,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:551](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L551)
+[src/core/Program.ts:663](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L663)
 
 ___
 
@@ -526,7 +528,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:555](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L555)
+[src/core/Program.ts:670](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L670)
 
 ___
 
@@ -544,7 +546,25 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:559](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L559)
+[src/core/Program.ts:674](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L674)
+
+___
+
+### removeStats
+
+▸ **removeStats**(): `void`
+
+#### Returns
+
+`void`
+
+#### Overrides
+
+[Resource](Resource.md).[removeStats](Resource.md#removestats)
+
+#### Defined in
+
+[src/core/Program.ts:681](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L681)
 
 ___
 
@@ -564,7 +584,7 @@ ___
 
 #### Defined in
 
-[src/core/Program.ts:609](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L609)
+[src/core/Program.ts:729](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Program.ts#L729)
 
 ___
 
@@ -636,24 +656,6 @@ ___
 #### Defined in
 
 [src/core/Resource.ts:74](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Resource.ts#L74)
-
-___
-
-### removeStats
-
-▸ **removeStats**(): `void`
-
-#### Returns
-
-`void`
-
-#### Inherited from
-
-[Resource](Resource.md).[removeStats](Resource.md#removestats)
-
-#### Defined in
-
-[src/core/Resource.ts:99](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Resource.ts#L99)
 
 ___
 

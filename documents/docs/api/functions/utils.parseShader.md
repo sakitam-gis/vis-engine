@@ -7,19 +7,19 @@ custom_edit_url: null
 
 [utils](../namespaces/utils.md).parseShader
 
-▸ **parseShader**(`shader`, `defines?`, `includes?`): `any`
+▸ **parseShader**(`shader`, `defines?`, `includes?`): `string`
 
 #### Parameters
 
 | Name | Type | Default value |
 | :------ | :------ | :------ |
-| `shader` | `any` | `undefined` |
+| `shader` | `string` | `undefined` |
 | `defines` | `string`[] | `[]` |
-| `includes` | `never`[] | `[]` |
+| `includes` | `string`[] | `[]` |
 
 #### Returns
 
-`any`
+`string`
 
 #### Defined in
 

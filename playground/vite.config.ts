@@ -1,11 +1,10 @@
 import path from 'path';
-import { defineConfig, splitVendorChunkPlugin } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import legacy from '@vitejs/plugin-legacy';
 import autoImport from 'unplugin-auto-import/vite';
 import glslify from 'rollup-plugin-glslify';
 // import fs from 'fs-extra';
-import eslint from 'vite-plugin-eslint';
 import { viteExternalsPlugin } from 'vite-plugin-externals';
 import { visualizer } from 'rollup-plugin-visualizer';
 
@@ -51,12 +50,6 @@ export default defineConfig(({ mode }) => {
         ],
         dts: './src/auto-imports.d.ts',
       }),
-      ...(mode === 'development' ? [
-        eslint({
-          include: ['src/**/*.ts', 'src/**/*.tsx'],
-        }),
-      ] : []),
-      splitVendorChunkPlugin(),
       legacy({
         targets: ['defaults', 'not IE 11'],
         // targets: ['ie >= 10'],

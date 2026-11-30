@@ -7,7 +7,6 @@ import commonjs from '@rollup/plugin-commonjs';
 import esbuild from 'rollup-plugin-esbuild';
 import json from '@rollup/plugin-json';
 import glslify from 'rollup-plugin-glslify';
-import sourcemaps from 'rollup-plugin-sourcemaps';
 import replace from '@rollup/plugin-replace';
 // import alias from '@rollup/plugin-alias';
 import dts from 'rollup-plugin-dts';
@@ -56,7 +55,6 @@ const plugins = [
     extensions: ['.ts', '.js', '.mjs', '.json']
   }),
   esbuild({ target: 'esnext' }),
-  sourcemaps(),
   ...(MINIFY ? [
     terser({
       compress: true,

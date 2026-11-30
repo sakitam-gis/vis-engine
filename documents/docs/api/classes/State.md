@@ -37,7 +37,7 @@ Base.constructor
 
 #### Defined in
 
-[src/core/State.ts:113](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L113)
+[src/core/State.ts:148](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L148)
 
 ## Properties
 
@@ -107,7 +107,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:162](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L162)
+[src/core/State.ts:201](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L201)
 
 ___
 
@@ -130,7 +130,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:169](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L169)
+[src/core/State.ts:208](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L208)
 
 ___
 
@@ -146,7 +146,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:176](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L176)
+[src/core/State.ts:215](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L215)
 
 ___
 
@@ -162,7 +162,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:183](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L183)
+[src/core/State.ts:222](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L222)
 
 • `set` **activeTextureUnit**(`activeTextureUnit`): `void`
 
@@ -180,7 +180,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:191](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L191)
+[src/core/State.ts:230](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L230)
 
 ___
 
@@ -196,7 +196,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:198](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L198)
+[src/core/State.ts:237](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L237)
 
 • `set` **currentProgramId**(`id`): `void`
 
@@ -214,7 +214,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:206](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L206)
+[src/core/State.ts:245](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L245)
 
 ___
 
@@ -230,7 +230,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:213](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L213)
+[src/core/State.ts:252](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L252)
 
 • `set` **activeGeometryId**(`id`): `void`
 
@@ -248,7 +248,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:221](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L221)
+[src/core/State.ts:260](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L260)
 
 ___
 
@@ -264,7 +264,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:236](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L236)
+[src/core/State.ts:275](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L275)
 
 • `set` **flipY**(`flipY`): `void`
 
@@ -282,7 +282,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:229](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L229)
+[src/core/State.ts:268](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L268)
 
 ___
 
@@ -298,7 +298,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:251](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L251)
+[src/core/State.ts:290](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L290)
 
 • `set` **unpackAlignment**(`unpackAlignment`): `void`
 
@@ -316,7 +316,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:244](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L244)
+[src/core/State.ts:283](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L283)
 
 ___
 
@@ -332,7 +332,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:266](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L266)
+[src/core/State.ts:305](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L305)
 
 • `set` **premultiplyAlpha**(`premultiplyAlpha`): `void`
 
@@ -350,7 +350,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:259](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L259)
+[src/core/State.ts:298](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L298)
 
 ___
 
@@ -366,7 +366,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:281](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L281)
+[src/core/State.ts:320](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L320)
 
 • `set` **boundBuffer**(`boundBuffer`): `void`
 
@@ -384,7 +384,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:274](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L274)
+[src/core/State.ts:313](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L313)
 
 ___
 
@@ -400,7 +400,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:296](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L296)
+[src/core/State.ts:335](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L335)
 
 • `set` **anisotropy**(`anisotropy`): `void`
 
@@ -418,7 +418,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:289](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L289)
+[src/core/State.ts:328](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L328)
 
 ## Methods
 
@@ -440,7 +440,7 @@ apply options 并且更新状态
 
 #### Defined in
 
-[src/core/State.ts:304](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L304)
+[src/core/State.ts:343](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L343)
 
 ___
 
@@ -462,7 +462,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:357](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L357)
+[src/core/State.ts:402](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L402)
 
 ___
 
@@ -484,7 +484,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:368](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L368)
+[src/core/State.ts:418](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L418)
 
 ___
 
@@ -509,7 +509,32 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:382](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L382)
+[src/core/State.ts:439](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L439)
+
+___
+
+### setColorMask
+
+▸ **setColorMask**(`r`, `g`, `b`, `a`): `void`
+
+按通道设置颜色缓冲区写入掩码
+
+#### Parameters
+
+| Name | Type |
+| :------ | :------ |
+| `r` | `boolean` |
+| `g` | `boolean` |
+| `b` | `boolean` |
+| `a` | `boolean` |
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[src/core/State.ts:460](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L460)
 
 ___
 
@@ -534,7 +559,7 @@ gl.colorMask(true, true, true, true)：开启颜色缓冲的所有通道
 
 #### Defined in
 
-[src/core/State.ts:400](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L400)
+[src/core/State.ts:476](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L476)
 
 ___
 
@@ -558,7 +583,7 @@ https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/blendFunc
 
 #### Defined in
 
-[src/core/State.ts:413](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L413)
+[src/core/State.ts:486](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L486)
 
 ___
 
@@ -583,7 +608,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:490](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L490)
+[src/core/State.ts:563](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L563)
 
 ___
 
@@ -609,7 +634,7 @@ gl.FUNC_REVERSE_SUBSTRACT：反向相减处理，即 dest 减去 source
 
 #### Defined in
 
-[src/core/State.ts:520](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L520)
+[src/core/State.ts:593](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L593)
 
 ___
 
@@ -631,7 +656,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:542](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L542)
+[src/core/State.ts:615](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L615)
 
 ___
 
@@ -654,7 +679,51 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:553](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L553)
+[src/core/State.ts:626](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L626)
+
+___
+
+### setClearDepth
+
+▸ **setClearDepth**(`depth`): `void`
+
+设置清除深度缓冲区的深度值
+
+#### Parameters
+
+| Name | Type |
+| :------ | :------ |
+| `depth` | `number` |
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[src/core/State.ts:645](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L645)
+
+___
+
+### setClearStencil
+
+▸ **setClearStencil**(`stencil`): `void`
+
+设置清除模板缓冲区的默认值
+
+#### Parameters
+
+| Name | Type |
+| :------ | :------ |
+| `stencil` | `number` |
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[src/core/State.ts:655](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L655)
 
 ___
 
@@ -676,7 +745,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:569](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L569)
+[src/core/State.ts:666](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L666)
 
 ___
 
@@ -699,7 +768,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:587](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L587)
+[src/core/State.ts:688](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L688)
 
 ___
 
@@ -721,7 +790,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:598](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L598)
+[src/core/State.ts:699](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L699)
 
 ___
 
@@ -743,7 +812,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:609](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L609)
+[src/core/State.ts:711](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L711)
 
 ___
 
@@ -765,7 +834,30 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:620](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L620)
+[src/core/State.ts:722](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L722)
+
+___
+
+### setDepthRange
+
+▸ **setDepthRange**(`near`, `far`): `void`
+
+设置深度范围
+
+#### Parameters
+
+| Name | Type |
+| :------ | :------ |
+| `near` | `number` |
+| `far` | `number` |
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[src/core/State.ts:738](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L738)
 
 ___
 
@@ -790,13 +882,13 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:638](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L638)
+[src/core/State.ts:753](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L753)
 
 ___
 
 ### setStencilOp
 
-▸ **setStencilOp**(`fail`, `zFail`, `zPass`, `face?`): `undefined` \| `boolean`
+▸ **setStencilOp**(`fail`, `zFail`, `zPass`, `face?`): `void`
 
 设置模板测试的操作
 
@@ -811,11 +903,11 @@ ___
 
 #### Returns
 
-`undefined` \| `boolean`
+`void`
 
 #### Defined in
 
-[src/core/State.ts:670](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L670)
+[src/core/State.ts:811](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L811)
 
 ___
 
@@ -838,7 +930,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:743](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L743)
+[src/core/State.ts:885](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L885)
 
 ___
 
@@ -860,7 +952,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:761](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L761)
+[src/core/State.ts:928](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L928)
 
 ___
 
@@ -882,7 +974,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:772](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L772)
+[src/core/State.ts:939](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L939)
 
 ___
 
@@ -911,7 +1003,7 @@ gl.polygonOffset(factor, units)方法指定加到每个顶点绘制后Z值上的
 
 #### Defined in
 
-[src/core/State.ts:790](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L790)
+[src/core/State.ts:957](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L957)
 
 ___
 
@@ -919,7 +1011,7 @@ ___
 
 ▸ **bindFramebuffer**(`v?`): `void`
 
-绑定或者解绑 FBO
+绑定或者解绑 FBO（WebGL2 中区分 FRAMEBUFFER / DRAW_FRAMEBUFFER / READ_FRAMEBUFFER 绑定点）
 
 #### Parameters
 
@@ -933,7 +1025,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:808](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L808)
+[src/core/State.ts:975](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L975)
 
 ___
 
@@ -955,7 +1047,7 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:820](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L820)
+[src/core/State.ts:1012](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L1012)
 
 ___
 
@@ -977,4 +1069,20 @@ ___
 
 #### Defined in
 
-[src/core/State.ts:828](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L828)
+[src/core/State.ts:1020](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L1020)
+
+___
+
+### invalidate
+
+▸ **invalidate**(): `void`
+
+仅清空内部状态缓存，不触发任何 WebGL 调用（不会 unbind 宿主 FBO）
+
+#### Returns
+
+`void`
+
+#### Defined in
+
+[src/core/State.ts:1100](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/State.ts#L1100)

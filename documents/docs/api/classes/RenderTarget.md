@@ -55,7 +55,7 @@ current.unbind();
 
 #### Defined in
 
-[src/core/RenderTarget.ts:131](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L131)
+[src/core/RenderTarget.ts:139](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L139)
 
 ## Properties
 
@@ -79,7 +79,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:85](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L85)
+[src/core/RenderTarget.ts:93](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L93)
 
 ___
 
@@ -91,7 +91,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:90](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L90)
+[src/core/RenderTarget.ts:98](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L98)
 
 ___
 
@@ -103,7 +103,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:95](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L95)
+[src/core/RenderTarget.ts:103](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L103)
 
 ___
 
@@ -115,7 +115,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:100](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L100)
+[src/core/RenderTarget.ts:108](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L108)
 
 ___
 
@@ -127,7 +127,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:105](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L105)
+[src/core/RenderTarget.ts:113](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L113)
 
 ___
 
@@ -139,7 +139,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:110](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L110)
+[src/core/RenderTarget.ts:118](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L118)
 
 ___
 
@@ -263,7 +263,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:232](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L232)
+[src/core/RenderTarget.ts:285](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L285)
 
 ___
 
@@ -279,7 +279,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:247](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L247)
+[src/core/RenderTarget.ts:300](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L300)
 
 • `set` **clearColors**(`colors`): `void`
 
@@ -297,7 +297,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:240](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L240)
+[src/core/RenderTarget.ts:293](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L293)
 
 ___
 
@@ -313,7 +313,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:262](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L262)
+[src/core/RenderTarget.ts:315](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L315)
 
 • `set` **clearDepth**(`depth`): `void`
 
@@ -331,7 +331,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:255](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L255)
+[src/core/RenderTarget.ts:308](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L308)
 
 ___
 
@@ -347,7 +347,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:277](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L277)
+[src/core/RenderTarget.ts:330](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L330)
 
 • `set` **clearStencil**(`stencil`): `void`
 
@@ -365,7 +365,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:270](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L270)
+[src/core/RenderTarget.ts:323](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L323)
 
 ___
 
@@ -405,7 +405,7 @@ Resource.handle
 
 #### Defined in
 
-[src/core/RenderTarget.ts:285](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L285)
+[src/core/RenderTarget.ts:398](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L398)
 
 ___
 
@@ -413,7 +413,7 @@ ___
 
 ▸ **clear**(): `void`
 
-清空此帧缓冲区
+清空此帧缓冲区（确保写掩码可用并在结束后恢复原 FBO 与写掩码）
 
 #### Returns
 
@@ -421,7 +421,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:370](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L370)
+[src/core/RenderTarget.ts:545](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L545)
 
 ___
 
@@ -441,7 +441,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:394](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L394)
+[src/core/RenderTarget.ts:621](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L621)
 
 ___
 
@@ -464,7 +464,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:403](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L403)
+[src/core/RenderTarget.ts:630](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L630)
 
 ___
 
@@ -478,7 +478,7 @@ ___
 
 | Name | Type | Description |
 | :------ | :------ | :------ |
-| `fbo` | `number` | 如果未传入 `fbo`，默认是此 `RenderTarget` 创建的帧缓冲 |
+| `fbo` | `number` | 如果未传入 `fbo`，默认是 `gl.FRAMEBUFFER` |
 
 #### Returns
 
@@ -490,7 +490,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:426](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L426)
+[src/core/RenderTarget.ts:653](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L653)
 
 ___
 
@@ -504,7 +504,7 @@ ___
 
 | Name | Type | Description |
 | :------ | :------ | :------ |
-| `fbo` | `number` | 如果未传入 `fbo`，默认是此 `RenderTarget` 创建的帧缓冲 |
+| `fbo` | `number` | 如果未传入 `fbo`，默认是 `gl.FRAMEBUFFER` |
 
 #### Returns
 
@@ -516,7 +516,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:434](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L434)
+[src/core/RenderTarget.ts:664](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L664)
 
 ___
 
@@ -534,7 +534,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:439](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L439)
+[src/core/RenderTarget.ts:672](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L672)
 
 ___
 
@@ -543,8 +543,7 @@ ___
 ▸ **destroy**(): `void`
 
 销毁此 `RenderTarget`
-- 销毁关联的纹理缓冲区
-- 销毁关联的渲染缓冲区
+- 仅销毁内部自有创建的纹理和渲染缓冲区（外部传入的借用附件不销毁）
 - 销毁帧缓冲区
 
 #### Returns
@@ -557,7 +556,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:447](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L447)
+[src/core/RenderTarget.ts:679](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L679)
 
 ___
 
@@ -577,7 +576,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:460](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L460)
+[src/core/RenderTarget.ts:714](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L714)
 
 ___
 
@@ -597,7 +596,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:467](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L467)
+[src/core/RenderTarget.ts:721](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L721)
 
 ___
 
@@ -617,7 +616,7 @@ ___
 
 #### Defined in
 
-[src/core/RenderTarget.ts:474](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L474)
+[src/core/RenderTarget.ts:730](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/RenderTarget.ts#L730)
 
 ___
 
