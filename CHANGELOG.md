@@ -1,3 +1,17 @@
+# [1.6.0](https://github.com/sakitam-gis/vis-engine/compare/v1.5.3...v1.6.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ci:** 修复ci报错 ([f1cde9e](https://github.com/sakitam-gis/vis-engine/commit/f1cde9e01ca9990d57d521fd317afc5f1879eb1c))
+* **release-adapters:** proxy raf func ([23a7bbd](https://github.com/sakitam-gis/vis-engine/commit/23a7bbde04f4277e51ece527cc1f681848494804))
+* 修复ci问题和示例报错 ([f831223](https://github.com/sakitam-gis/vis-engine/commit/f831223deb90efb10d90f2f590af13a8dfc44337))
+
+
+### Features
+
+* **core:** 新增宿主 GL 状态隔离与着色器缓存基础设施并修复资源生命周期边界 ([4abc9bd](https://github.com/sakitam-gis/vis-engine/commit/4abc9bd0cbdda8982e147936da1d4c64ac11dee4))
+
 # [1.6.0](https://github.com/sakitam-gis/vis-engine/compare/v1.5.3...v1.6.0) (2026-11-30)
 
 
