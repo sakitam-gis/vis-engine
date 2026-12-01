@@ -174,7 +174,7 @@ ___
 
 • **generateMipmaps**: `boolean`
 
-配置是否启用 `mipmap`，默认为 `false`
+配置是否启用 `mipmap`，默认为 `false`（未显式指定且 `minFilter` 为 mipmap 过滤模式时会自动启用）
 `generateMipmaps`会自动生成若干小尺寸的纹理，根据当前三维物体在屏幕上的大小来自动选择最合适的尺寸。
 在 `webgl2` 使用`mipmap` 不再强制要求纹理的长度和宽度必须是2的整数次幂。
 
@@ -300,7 +300,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture3D.ts:15](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L15)
+[src/core/Texture3D.ts:16](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L16)
 
 ___
 
@@ -313,7 +313,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture3D.ts:21](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L21)
+[src/core/Texture3D.ts:22](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L22)
 
 ___
 
@@ -329,7 +329,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture3D.ts:26](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L26)
+[src/core/Texture3D.ts:27](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L27)
 
 ___
 
@@ -346,7 +346,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture3D.ts:32](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L32)
+[src/core/Texture3D.ts:33](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L33)
 
 ___
 
@@ -365,7 +365,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture3D.ts:40](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L40)
+[src/core/Texture3D.ts:41](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L41)
 
 ___
 
@@ -377,7 +377,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture3D.ts:45](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L45)
+[src/core/Texture3D.ts:46](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L46)
 
 ___
 
@@ -393,4 +393,4 @@ ___
 
 #### Defined in
 
-[src/core/Texture3D.ts:50](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L50)
+[src/core/Texture3D.ts:51](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture3D.ts#L51)

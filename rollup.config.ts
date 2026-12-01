@@ -67,7 +67,7 @@ const plugins = [
     preferBuiltins: false,
     extensions: ['.ts', '.js', '.mjs', '.json']
   }),
-  esbuild({ target: 'esnext' }),
+  esbuild({ target: 'esnext', tsconfig: r('tsconfig.json') }),
   ...(MINIFY ? [
     terser({
       compress: true,

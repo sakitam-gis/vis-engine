@@ -61,7 +61,7 @@ export interface TextureOptions extends ResourceOptions {
   type: number;
 
   /**
-   * 配置是否启用 `mipmap`，默认为 `false`
+   * 配置是否启用 `mipmap`，默认为 `false`（未显式指定且 `minFilter` 为 mipmap 过滤模式时会自动启用）
    * `generateMipmaps`会自动生成若干小尺寸的纹理，根据当前三维物体在屏幕上的大小来自动选择最合适的尺寸。
    * 在 `webgl2` 使用`mipmap` 不再强制要求纹理的长度和宽度必须是2的整数次幂。
    */
@@ -117,6 +117,22 @@ export interface TextureState {
 }
 
 export const emptyPixel = new Uint8Array(4);
+
+/**
+ * 判断指定的 `minFilter` 是否属于需要 mipmap 链的过滤模式
+ */
+export function isMipmapFilter(
+  gl: WebGLRenderingContext | WebGL2RenderingContext,
+  filter?: number,
+): boolean {
+  return (
+    filter !== undefined &&
+    (filter === gl.NEAREST_MIPMAP_NEAREST ||
+      filter === gl.LINEAR_MIPMAP_NEAREST ||
+      filter === gl.NEAREST_MIPMAP_LINEAR ||
+      filter === gl.LINEAR_MIPMAP_LINEAR)
+  );
+}
 
 /**
  * 估算纹理占用的 GPU 显存字节数（含可选 mipmap 链开销）
@@ -308,7 +324,7 @@ export default class Texture<T extends TextureOptions = TextureOptions> extends 
    */
   constructor(renderer: Renderer, options: Partial<T> = {}, needsUpdate = true) {
     const { gl } = renderer;
-    const generateMipmaps = options.generateMipmaps ?? false;
+    const generateMipmaps = options.generateMipmaps ?? isMipmapFilter(gl, options.minFilter);
     const defaultOptions = {
       target: gl.TEXTURE_2D,
       type: gl.UNSIGNED_BYTE,

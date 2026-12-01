@@ -138,51 +138,14 @@ function render(props) {
   }
 
   const init = () => {
-    mapboxgl.accessToken = 'pk.eyJ1IjoiZXhhbXBsZXMiLCJhIjoiY2p0MG01MXRqMW45cjQzb2R6b2ptc3J4MSJ9.zA2W0IkI0c6KaAhJfk9bWg';
+    mapboxgl.accessToken = 'pk.eyJ1IjoidTEwaW50IiwiYSI6InQtMnZvTkEifQ.c8mhXquPE7_xoB3P4Ag8cA';
     const map = new mapboxgl.Map({
       container: refDom.current,
       zoom: 3,
       center: [112.26608, 32.7213],
       pitch: 0,
       bearing: 0,
-      // style: 'mapbox://styles/mapbox/satellite-streets-v12',
-      style: {
-        version: 8,
-        glyphs: 'mapbox://fonts/mapbox/{fontstack}/{range}.pbf',
-        sources: {
-          tile: {
-            type: 'raster',
-            tiles: [
-              'https://map.geoq.cn/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
-            ],
-            tileSize: 256,
-          },
-        },
-        layers: [
-          {
-            id: 'tile',
-            type: 'raster',
-            source: 'tile',
-            minzoom: 0,
-            maxzoom: 22,
-            paint: {
-              'raster-resampling': 'nearest',
-              'raster-fade-duration': 200,
-            },
-          },
-          {
-            id: 'background',
-            type: 'background',
-            layout: {
-              visibility: 'none',
-            },
-          },
-        ],
-      },
-      // center: [-74.0066, 40.7135],
-      // zoom: 15.5,
-      // pitch: 45,
-      // bearing: -17.6,
+      style: 'mapbox://styles/mapbox/satellite-streets-v12',
       antialias: true,
       projection: 'mercator'
     });
@@ -201,7 +164,7 @@ function render(props) {
     const map = init();
 
     return () => {
-      console.log(map);
+      map.remove();
     };
   }, []);
 

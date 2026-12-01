@@ -123,7 +123,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:388](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L388)
+[src/core/Renderer.ts:392](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L392)
 
 ___
 
@@ -153,7 +153,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:395](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L395)
+[src/core/Renderer.ts:399](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L399)
 
 ___
 
@@ -169,7 +169,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:414](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L414)
+[src/core/Renderer.ts:418](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L418)
 
 ___
 
@@ -185,7 +185,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:421](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L421)
+[src/core/Renderer.ts:425](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L425)
 
 ___
 
@@ -201,7 +201,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:428](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L428)
+[src/core/Renderer.ts:432](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L432)
 
 ___
 
@@ -239,7 +239,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:435](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L435)
+[src/core/Renderer.ts:439](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L439)
 
 ___
 
@@ -255,7 +255,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:450](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L450)
+[src/core/Renderer.ts:454](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L454)
 
 ___
 
@@ -271,7 +271,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:484](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L484)
+[src/core/Renderer.ts:488](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L488)
 
 ___
 
@@ -292,7 +292,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:494](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L494)
+[src/core/Renderer.ts:498](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L498)
 
 ___
 
@@ -308,7 +308,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:506](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L506)
+[src/core/Renderer.ts:510](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L510)
 
 ___
 
@@ -324,7 +324,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:513](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L513)
+[src/core/Renderer.ts:517](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L517)
 
 ## Methods
 
@@ -346,7 +346,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:443](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L443)
+[src/core/Renderer.ts:447](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L447)
 
 ___
 
@@ -368,7 +368,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:457](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L457)
+[src/core/Renderer.ts:461](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L461)
 
 ___
 
@@ -384,7 +384,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:468](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L468)
+[src/core/Renderer.ts:472](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L472)
 
 ___
 
@@ -407,7 +407,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:522](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L522)
+[src/core/Renderer.ts:526](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L526)
 
 ___
 
@@ -432,7 +432,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:537](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L537)
+[src/core/Renderer.ts:541](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L541)
 
 ___
 
@@ -456,7 +456,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:565](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L565)
+[src/core/Renderer.ts:569](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L569)
 
 ___
 
@@ -478,7 +478,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:586](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L586)
+[src/core/Renderer.ts:590](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L590)
 
 ___
 
@@ -502,7 +502,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:636](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L636)
+[src/core/Renderer.ts:640](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L640)
 
 ___
 
@@ -528,7 +528,7 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:654](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L654)
+[src/core/Renderer.ts:658](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L658)
 
 ___
 
@@ -544,4 +544,4 @@ ___
 
 #### Defined in
 
-[src/core/Renderer.ts:665](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L665)
+[src/core/Renderer.ts:669](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Renderer.ts#L669)

@@ -46,7 +46,8 @@ function render(props) {
 
     const float STEP = 1.73205081 / 256.0;
     vec2 boxIntersection(vec3 ro, vec3 rd, vec3 boxSize) {
-        vec3 m = 1.0 / rd;
+        vec3 safeRd = mix(rd, vec3(1e-6), lessThan(abs(rd), vec3(1e-6)));
+        vec3 m = 1.0 / safeRd;
         vec3 n = m * ro;
         vec3 k = abs(m) * boxSize;
         vec3 t1 = -n - k;
@@ -74,16 +75,14 @@ function render(props) {
     }
 
     vec4 shade(in vec3 P, in vec3 V) {
-      vec3 frontPos = (uInvTransform * vec4(P.xyz, 1.0)).xyz;
+      vec3 backPos = (uInvTransform * vec4(P.xyz, 1.0)).xyz;
       vec3 cameraPos = (uInvTransform * vec4(cameraPosition.xyz, 1.0)).xyz;
-      vec3 rayDir = normalize(frontPos - cameraPos);
-      vec3 backPos = frontPos;
+      vec3 rayDir = normalize(backPos - cameraPos);
       vec2 t = boxIntersection(cameraPos, rayDir, vec3(0.5));
-      if (t.x > -1.0 && t.y > -1.0) {
-          backPos = cameraPos + rayDir * t.y;
-      }
-      float rayLength = length(backPos - frontPos);
-      int steps = int(max(1.0, floor(rayLength / STEP)));
+      if (t.x > t.y || t.y <= 0.0) return vec4(0.0);
+      vec3 frontPos = cameraPos + rayDir * max(t.x, 0.0);
+      float rayLength = clamp(length(backPos - frontPos), 0.0, 1.73205081);
+      int steps = clamp(int(ceil(rayLength / STEP)), 1, 256);
       float delta = rayLength / float(steps);
       vec3 deltaDirection = rayDir * delta;
       vec3 currentPosition = frontPos;
@@ -97,6 +96,7 @@ function render(props) {
           alphaSample *= (1.0 - accumulatedAlpha);
           accumulatedColor += colorSample * alphaSample;
           accumulatedAlpha += alphaSample;
+          if (accumulatedAlpha >= 0.99) break;
           currentPosition += deltaDirection;
       }
       float transparent = accumulatedAlpha;
@@ -305,6 +305,7 @@ function render(props) {
       format: renderer.gl.RED,
       type: renderer.gl.UNSIGNED_BYTE,
       internalFormat: renderer.gl.R8,
+      unpackAlignment: 1,
     });
 
     const colormap = new Texture(renderer, {
@@ -325,7 +326,7 @@ function render(props) {
         volume_dims: { value: new ve.Vector3() },
         volume_scale: { value: new ve.Vector3() },
         u_alpha: { value: 0.6 },
-        u_invTransform: { value: invTransform },
+        uInvTransform: { value: invTransform },
       },
       cullFace: renderer.gl.FRONT,
       // depthTest: true,
@@ -341,11 +342,13 @@ function render(props) {
       },
     });
 
+    let activeReq = null;
     function loadVolume(url) {
       const fileRegex = /.*\/(\w+)_(\d+)x(\d+)x(\d+)_(\w+)\.*/;
       const m = url.match(fileRegex);
 		  const volDims = [parseInt(m[2]), parseInt(m[3]), parseInt(m[4])];
       const req = new XMLHttpRequest();
+      activeReq = req;
 
       req.open("GET", url, true);
       req.responseType = "arraybuffer";
@@ -376,7 +379,7 @@ function render(props) {
     const box = new Mesh(renderer, {
       geometry,
       program,
-      mode: renderer.gl.TRIANGLE_STRIP,
+      mode: renderer.gl.TRIANGLES,
       // wireframe: true,
     });
     box.setParent(scene);
@@ -389,7 +392,8 @@ function render(props) {
     const raf = new Raf((t) => {
       box.rotation.y -= 0.01;
       box.rotation.z -= 0.01;
-      invTransform.copy(box.localMatrix).invert()
+      box.updateMatrix();
+      invTransform.copy(box.localMatrix).invert();
       program.setUniform('uInvTransform', invTransform);
       renderer.render({ scene, camera });
     });
@@ -397,16 +401,22 @@ function render(props) {
     return {
       canvas,
       resize,
+      raf,
+      renderer,
+      abort: () => activeReq?.abort(),
     }
   }
 
   useEffect(() => {
-    const { canvas, resize } = init();
+    const { canvas, resize, raf, renderer, abort } = init();
 
     observe(canvas, resize);
 
     return () => {
+      abort?.();
+      raf?.stop();
       unobserve(canvas, resize);
+      renderer?.gl?.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, []);
 

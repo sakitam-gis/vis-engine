@@ -33,11 +33,11 @@ const TEMP_POINT = new maptalks.Point(0, 0);
 class VeRenderer extends maptalks.renderer.CanvasLayerRenderer {
   scene: Scene;
   camera: PerspectiveCamera | OrthographicCamera;
-  canvas: HTMLCanvasElement & {
+  declare canvas: HTMLCanvasElement & {
     gl: any;
   };
-  layer: VeLayer;
-  gl: WebGLRenderingContext | WebGL2RenderingContext;
+  declare layer: VeLayer;
+  declare gl: WebGLRenderingContext | WebGL2RenderingContext;
   context: Renderer;
   matrix4: Matrix4;
   #renderTarget: RenderTarget | undefined;
@@ -229,8 +229,8 @@ const options: BaseLayerOptionType = {
 };
 
 class VeLayer extends maptalks.CanvasLayer {
-  options: BaseLayerOptionType;
-  map: any;
+  declare options: BaseLayerOptionType;
+  declare map: any;
   type: string;
   _needsUpdate = true;
 

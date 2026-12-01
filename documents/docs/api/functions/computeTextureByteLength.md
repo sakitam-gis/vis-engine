@@ -29,4 +29,4 @@ custom_edit_url: null
 
 #### Defined in
 
-[src/core/Texture.ts:124](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L124)
+[src/core/Texture.ts:140](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L140)

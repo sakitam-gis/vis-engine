@@ -32,11 +32,8 @@ function render(props) {
 
         pos *= 0.5 + random.z * random.z * 1.5;
 
-        // rotate around y axis
-        rotate2d(pos.xz, random.y / 2.0);
-
-        // rotate around x axis just to add some extra variation
-        rotate2d(pos.zy, random.x * 3.14);
+        // rotate around view Z axis so billboards always face the camera smoothly
+        rotate2d(pos.xy, random.x * 6.2831853);
 
         pos += offset;
 
@@ -122,7 +119,11 @@ function render(props) {
     wireframe: {
       value: false,
       onChange: (p) => {
-        if (meshRef.current) {
+        if (Array.isArray(meshRef.current)) {
+          meshRef.current.forEach((m) => {
+            m.wireframe = p;
+          });
+        } else if (meshRef.current) {
           meshRef.current.wireframe = p;
         }
       },
@@ -173,10 +174,14 @@ function render(props) {
       flipY: true,
       width: 256,
       height: 256,
+      generateMipmaps: true,
       minFilter: renderer.gl.LINEAR_MIPMAP_LINEAR
     });
 
     texture.fromSrc(image);
+
+    const num = 1000;
+    const span = 2000;
 
     const program = new Program(renderer, {
       vertexShader: drawVertex,
@@ -192,7 +197,7 @@ function render(props) {
           value: -100,
         },
         u_fogFar: {
-          value: 3000,
+          value: span,
         },
       },
       cullFace: renderer.gl.BACK,
@@ -211,11 +216,10 @@ function render(props) {
       },
     });
 
-    const num = 1000;
     let offset = new Float32Array(num * 3);
     let random = new Float32Array(num * 3);
     for (let i = 0; i < num; i++) {
-      offset.set([Math.random() * 1000 - 500, -Math.random() * Math.random() * 200 - 15, i], i * 3);
+      offset.set([Math.random() * 1000 - 500, -Math.random() * Math.random() * 200 - 15, (i / num) * span], i * 3);
 
       // unique random values are always handy for instances.
       // Here they will be used for rotation, scale and movement.
@@ -231,29 +235,33 @@ function render(props) {
       random: { divisor: 1, size: 3, data: random },
     });
 
-    const mesh = new Mesh(renderer, {
-      mode: renderer.gl.TRIANGLES,
-      geometry,
-      program,
-    });
-    mesh.setParent(scene);
-
     const plane = new Mesh(renderer, {
+      mode: renderer.gl.TRIANGLES,
       geometry,
       program,
       wireframe: false,
     });
+    plane.position.z = -span;
     plane.setParent(scene);
 
-    meshRef.current = plane;
+    const mesh = new Mesh(renderer, {
+      mode: renderer.gl.TRIANGLES,
+      geometry,
+      program,
+      wireframe: false,
+    });
+    mesh.position.z = 0;
+    mesh.setParent(scene);
+
+    meshRef.current = [plane, mesh];
 
     const raf = new Raf((t) => {
-      const position = t * 30 % 1000;
+      const position = (t * 30) % span;
       const [mouseX, mouseY] = mousePos.current;
 
       camera.position.x += (mouseX - camera.position.x) * 0.01;
       camera.position.y += (-mouseY - camera.position.y) * 0.01;
-      camera.position.z = -position + 1000;
+      camera.position.z = -position + span;
 
       renderer.render({ scene, camera });
     });
@@ -261,6 +269,8 @@ function render(props) {
     return {
       canvas,
       resize,
+      raf,
+      renderer,
     }
   }
 
@@ -274,7 +284,7 @@ function render(props) {
   }
 
   useEffect(() => {
-    const { canvas, resize } = init();
+    const { canvas, resize, raf, renderer } = init();
 
     observe(canvas, resize);
 
@@ -297,8 +307,10 @@ function render(props) {
     canvas.style.backgroundSize = '32px 100%';
 
     return () => {
+      raf?.stop();
       unobserve(canvas, resize);
       document.removeEventListener('mousemove', onDocumentMouseMove, false);
+      renderer?.gl?.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, []);
 

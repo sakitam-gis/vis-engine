@@ -171,16 +171,18 @@ export default function DrawModel(props) {
       renderer.render({ scene, camera });
     });
 
-    return { canvas, resize };
+    return { canvas, resize, raf, renderer };
   }
 
   useEffect(() => {
-    const { canvas, resize } = init();
+    const { canvas, resize, raf, renderer } = init();
 
     observe(canvas, resize);
 
     return () => {
+      raf?.stop();
       unobserve(canvas, resize);
+      renderer?.gl?.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, []);
 

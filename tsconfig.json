@@ -17,6 +17,7 @@
     "skipLibCheck": true,
     "noUnusedLocals": true,
     "isolatedModules": true,
+    "useDefineForClassFields": false,
     "removeComments": false,
     "moduleResolution": "node",
     "types": [

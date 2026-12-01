@@ -2,6 +2,7 @@ import { isPowerOfTwo } from '../utils/math';
 import Texture, {
   computeTextureByteLength,
   emptyPixel,
+  isMipmapFilter,
   TextureState,
   TextureOptions,
 } from './Texture';
@@ -98,7 +99,7 @@ export default class Texture3D extends Texture<Texture3DOptions> {
    */
   constructor(renderer: Renderer, options: Partial<Texture3DOptions> = {}) {
     const gl = renderer.gl as WebGL2RenderingContext;
-    const generateMipmaps = options.generateMipmaps ?? false;
+    const generateMipmaps = options.generateMipmaps ?? isMipmapFilter(gl, options.minFilter);
     const defaultOptions = {
       target: gl.TEXTURE_3D,
       type: gl.UNSIGNED_BYTE,

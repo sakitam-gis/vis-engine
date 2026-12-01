@@ -158,7 +158,7 @@ function render(props) {
     const map = init();
 
     return () => {
-      console.log(map);
+      map.remove();
     };
   }, []);
 

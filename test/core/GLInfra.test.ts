@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import {
+  Box,
   BufferAttribute,
   ExternalTexture,
   Geometry,
@@ -14,6 +15,7 @@ import {
   RenderTarget,
   BlendType,
   Texture,
+  Texture3D,
   upgradeFragmentShaderTo300,
   upgradeVertexShaderTo300,
   expandShaderIncludes,
@@ -112,8 +114,12 @@ function createMockGL(isWebGL2 = true) {
     TEXTURE_MAG_FILTER: 0x2800,
     TEXTURE_WRAP_S: 0x2802,
     TEXTURE_WRAP_T: 0x2803,
+    TEXTURE_WRAP_R: 0x8072,
     NEAREST: 0x2600,
     LINEAR: 0x2601,
+    NEAREST_MIPMAP_NEAREST: 0x2700,
+    LINEAR_MIPMAP_NEAREST: 0x2701,
+    NEAREST_MIPMAP_LINEAR: 0x2702,
     LINEAR_MIPMAP_LINEAR: 0x2703,
     CLAMP_TO_EDGE: 0x812f,
     RGBA: 0x1908,
@@ -374,6 +380,7 @@ function createMockGL(isWebGL2 = true) {
     texParameteri: vi.fn(),
     texParameterf: vi.fn(),
     texImage2D: vi.fn(),
+    texImage3D: vi.fn(),
     createBuffer: vi.fn(() => ({ id: `buf-${nextId++}` })),
     deleteBuffer: vi.fn(),
     bindBuffer: vi.fn((t: number, buf: any) => {
@@ -1478,5 +1485,104 @@ describe('vis-engine core GL fixes & infrastructure', () => {
 
     outerProg.destroy();
     innerProg.destroy();
+  });
+
+  test('Texture/Texture3D auto-enable mipmaps for mipmap minFilter, Renderer guards null GL, and Box top/bottom use width/depth segments cleanly', () => {
+    const { gl } = createMockGL(true);
+    const renderer = new Renderer(gl);
+
+    // Default options keep generateMipmaps=false & minFilter=LINEAR
+    const defaultTex = new Texture(renderer, { width: 16, height: 16 });
+    expect(defaultTex.options.generateMipmaps).toBe(false);
+    expect(defaultTex.options.minFilter).toBe(gl.LINEAR);
+
+    // minFilter: LINEAR_MIPMAP_LINEAR without generateMipmaps auto-enables mipmaps and generates mip levels
+    gl.generateMipmap.mockClear();
+    const autoMipTex = new Texture(renderer, {
+      width: 16,
+      height: 16,
+      minFilter: gl.LINEAR_MIPMAP_LINEAR,
+      image: new Uint8Array(16 * 16 * 4),
+    });
+    expect(autoMipTex.options.generateMipmaps).toBe(true);
+    expect(gl.generateMipmap).toHaveBeenCalledTimes(1);
+
+    // Explicit generateMipmaps: false overrides auto-enable even with mipmap minFilter
+    gl.generateMipmap.mockClear();
+    const explicitFalseTex = new Texture(renderer, {
+      width: 16,
+      height: 16,
+      minFilter: gl.LINEAR_MIPMAP_LINEAR,
+      generateMipmaps: false,
+      image: new Uint8Array(16 * 16 * 4),
+    });
+    expect(explicitFalseTex.options.generateMipmaps).toBe(false);
+    expect(gl.generateMipmap).not.toHaveBeenCalled();
+
+    // Texture3D behaves identically
+    gl.generateMipmap.mockClear();
+    const tex3dDefault = new Texture3D(renderer, { width: 4, height: 4, depth: 4 });
+    expect(tex3dDefault.options.generateMipmaps).toBe(false);
+    expect(tex3dDefault.options.minFilter).toBe(gl.LINEAR);
+
+    gl.generateMipmap.mockClear();
+    const tex3dAutoMip = new Texture3D(renderer, {
+      width: 4,
+      height: 4,
+      depth: 4,
+      minFilter: gl.LINEAR_MIPMAP_LINEAR,
+      image: new Uint8Array(4 * 4 * 4 * 4),
+    });
+    expect(tex3dAutoMip.options.generateMipmaps).toBe(true);
+    expect(gl.generateMipmap).toHaveBeenCalledTimes(1);
+
+    gl.generateMipmap.mockClear();
+    const tex3dExplicitFalse = new Texture3D(renderer, {
+      width: 4,
+      height: 4,
+      depth: 4,
+      minFilter: gl.LINEAR_MIPMAP_LINEAR,
+      generateMipmaps: false,
+      image: new Uint8Array(4 * 4 * 4 * 4),
+    });
+    expect(tex3dExplicitFalse.options.generateMipmaps).toBe(false);
+    expect(gl.generateMipmap).not.toHaveBeenCalled();
+
+    // Renderer throws explicit error when canvas fails to create a WebGL context
+    const brokenCanvas = {
+      width: 100,
+      height: 100,
+      getContext: () => null,
+    } as unknown as HTMLCanvasElement;
+    expect(() => new Renderer(brokenCanvas)).toThrow('Renderer: failed to create WebGL context');
+
+    // Box top and bottom planes subdivide along X by widthSegments (3 X coords) and Z by depthSegments (2 Z coords)
+    const box = new Box(renderer, {
+      width: 2,
+      height: 2,
+      depth: 2,
+      widthSegments: 2,
+      heightSegments: 1,
+      depthSegments: 1,
+    });
+    const pos = box.getAttribute('position')!.data as Float32Array;
+    const topStart = 2 * (2 * 2); // after left & right planes (gridZ1*gridY1 = 2*2 each)
+    const topCount = 3 * 2; // top plane: (widthSegments+1)*(depthSegments+1)
+    const topXs = new Set<number>();
+    const topZs = new Set<number>();
+    for (let i = topStart; i < topStart + topCount; i++) {
+      topXs.add(Number(pos[i * 3].toFixed(5)));
+      topZs.add(Number(pos[i * 3 + 2].toFixed(5)));
+    }
+    expect(topXs.size).toBe(3);
+    expect(topZs.size).toBe(2);
+
+    defaultTex.destroy();
+    autoMipTex.destroy();
+    explicitFalseTex.destroy();
+    tex3dDefault.destroy();
+    tex3dAutoMip.destroy();
+    tex3dExplicitFalse.destroy();
+    box.destroy();
   });
 });

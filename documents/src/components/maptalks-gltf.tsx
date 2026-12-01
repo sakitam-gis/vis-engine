@@ -186,11 +186,21 @@ export default function DrawModel(props) {
   };
 
   useEffect(() => {
-    const map = init();
+    let cancelled = false;
+    const mapPromise = init().then((m) => {
+      if (cancelled && m) {
+        m.remove();
+        return null;
+      }
+      return m;
+    });
 
     return () => {
-      map.then(m => {
-        m.remove();
+      cancelled = true;
+      mapPromise.then((m) => {
+        if (m) {
+          m.remove();
+        }
       });
     };
   }, []);

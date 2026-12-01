@@ -160,7 +160,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:280](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L280)
+[src/core/Texture.ts:296](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L296)
 
 ___
 
@@ -176,7 +176,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:285](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L285)
+[src/core/Texture.ts:301](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L301)
 
 ___
 
@@ -192,7 +192,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:290](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L290)
+[src/core/Texture.ts:306](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L306)
 
 ___
 
@@ -208,7 +208,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:295](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L295)
+[src/core/Texture.ts:311](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L311)
 
 ___
 
@@ -224,7 +224,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:300](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L300)
+[src/core/Texture.ts:316](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L316)
 
 ## Accessors
 
@@ -381,7 +381,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:349](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L349)
+[src/core/Texture.ts:365](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L365)
 
 ___
 
@@ -407,7 +407,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:360](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L360)
+[src/core/Texture.ts:376](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L376)
 
 ___
 
@@ -433,7 +433,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:371](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L371)
+[src/core/Texture.ts:387](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L387)
 
 ___
 
@@ -459,7 +459,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:390](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L390)
+[src/core/Texture.ts:406](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L406)
 
 ___
 
@@ -485,7 +485,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:627](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L627)
+[src/core/Texture.ts:643](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L643)
 
 ___
 
@@ -505,7 +505,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:644](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L644)
+[src/core/Texture.ts:660](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L660)
 
 ___
 
@@ -525,7 +525,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:653](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L653)
+[src/core/Texture.ts:669](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L669)
 
 ___
 
@@ -545,7 +545,7 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:669](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L669)
+[src/core/Texture.ts:685](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L685)
 
 ___
 
@@ -565,4 +565,4 @@ ___
 
 #### Defined in
 
-[src/core/Texture.ts:696](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L696)
+[src/core/Texture.ts:712](https://github.com/sakitam-gis/vis-engine/blob/master/src/core/Texture.ts#L712)

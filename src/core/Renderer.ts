@@ -280,6 +280,10 @@ export default class Renderer {
           )
     ) as WebGLRenderingContext | WebGL2RenderingContext;
 
+    if (!this.#gl) {
+      throw new Error('Renderer: failed to create WebGL context');
+    }
+
     const attrs = this.#gl?.getContextAttributes();
 
     const viewport = this.#gl?.getParameter(this.#gl.VIEWPORT);
